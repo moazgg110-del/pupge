@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز إعدادات الألعاب — PUBG & Free Fire</title>
+<meta name="description" content="جدول حساسية PUBG Mobile مخصص لأكثر من 220 هاتفًا من 29 شركة: الكاميرا وADS والجيرو وجيرو ADS لكل نطاق من النقطة الحمراء إلى 8x.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e0a; --bg-2:#0f130d; --panel:#151a12; --panel-2:#1b2217; --panel-3:#232c1c;
+  --line:#2a3423; --line-2:#3c4a30;
+  --ink:#eef3e2; --muted:#9baa8a; --dim:#71805f;
+  --orange:#ff7a1a; --amber:#ffc247; --lime:#d8ff3e;
+  --r:14px; --maxw:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  font-size:16px;line-height:1.65;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 480px at 88% -6%,rgba(255,122,26,.16),transparent 62%),
+    radial-gradient(760px 520px at 4% 18%,rgba(216,255,62,.07),transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(1200px 700px at 50% 0%,#000 30%,transparent 85%);
+  mask-image:radial-gradient(1200px 700px at 50% 0%,#000 30%,transparent 85%);
+}
+a{color:inherit}
+button{font-family:inherit}
+::selection{background:var(--amber);color:#171004}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,14,10,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:19px;line-height:1.1}
+.logo svg{width:28px;height:28px;flex:none}
+.logo small{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--orange);font-weight:500}
+.nav{margin-inline-start:auto;display:flex;gap:20px;font-size:14px}
+.nav a{color:var(--muted);text-decoration:none;transition:color .15s}
+.nav a:hover{color:var(--amber)}
+@media (max-width:680px){.nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:64px 20px 48px;overflow:hidden}
+.hero-cross{position:absolute;inset-inline-start:-70px;top:-60px;width:430px;height:430px;color:var(--amber);opacity:.07;pointer-events:none}
+.hero-in{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center;position:relative}
+@media (max-width:980px){.hero-in{grid-template-columns:1fr;gap:34px}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--orange);text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--orange)}
+h1{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:clamp(58px,10.5vw,122px);line-height:.95;margin:16px 0 16px;letter-spacing:-.01em}
+h1 span{color:var(--orange)}
+.hero-sub{font-size:17px;color:var(--muted);max-width:46ch;margin:0;line-height:1.75}
+.search{position:relative;margin-top:26px}
+.search svg{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--dim);pointer-events:none}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line-2);color:var(--ink);border-radius:12px;padding:16px 52px 16px 18px;padding-inline-start:52px;padding-inline-end:18px;font-size:16px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+.search input::placeholder{color:var(--dim)}
+.search input:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,122,26,.12)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line-2);background:var(--panel);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;transition:.15s;line-height:1.4}
+.chip:hover{border-color:var(--orange);color:var(--ink)}
+.chip b{font-weight:600}
+.chip .x{color:var(--orange);margin-inline-start:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-top:30px}
+.stat{padding:14px 14px 14px 0;border-inline-start:1px solid var(--line)}
+.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:26px;line-height:1.1;color:var(--amber)}
+.stat span{font-size:13px;color:var(--muted)}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-inline-start:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ---------- HUD card ---------- */
+.hud{position:relative;padding:14px}
+.hud-frame{position:relative;background:linear-gradient(155deg,var(--panel-2),var(--panel));border:1px solid var(--line-2);border-radius:20px;padding:24px;box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
+.hud-frame::before,.hud-frame::after{content:"";position:absolute;width:24px;height:24px;border:2px solid var(--orange)}
+.hud-frame::before{top:8px;left:8px;border-right:0;border-bottom:0}
+.hud-frame::after{bottom:8px;right:8px;border-left:0;border-top:0}
+.hud-head{display:flex;justify-content:space-between;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--dim)}
+.hud-dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(216,255,62,.14);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(216,255,62,0)}}
+.hud-phone{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 20px;flex-wrap:wrap}
+.hud-phone b{font-family:"Reem Kufi",sans-serif;font-size:30px;font-weight:600;line-height:1.2}
+.hud-phone span{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
+.hud-bar{display:grid;grid-template-columns:74px 1fr 38px;align-items:center;gap:12px;margin-bottom:12px}
+.hud-bar span{font-size:13px;color:var(--muted)}
+.hud-bar i{display:block;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--orange),var(--amber));width:var(--w);animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes grow{from{width:0}}
+.hud-bar b{font-family:"IBM Plex Mono",monospace;font-size:14px;text-align:end}
+.hud-scopes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.hud-scopes span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--dim);text-align:center}
+.hud-scopes b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+
+/* ---------- sections ---------- */
+section{padding:56px 20px;scroll-margin-top:52px}
+#brands,#phones,#guide,#faq,#sources{border-top:1px solid var(--line)}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:28px}
+.sec-num{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--orange)}
+.sec-head h2{font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:clamp(28px,4.4vw,44px);margin:0;line-height:1.15}
+.sec-head p{flex-basis:100%;margin:4px 0 0;color:var(--muted);font-size:15px;max-width:64ch}
+
+/* ---------- brands ---------- */
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:12px}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;cursor:pointer;text-align:start;color:inherit;transition:.16s}
+.brand:hover{border-color:var(--orange);background:var(--panel-2);transform:translateY(-2px)}
+.brand.active{border-color:var(--amber);background:var(--panel-2);box-shadow:inset 0 0 0 1px var(--amber)}
+.brand .mono{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;background:hsl(var(--h) 60% 50% / .16);color:hsl(var(--h) 85% 70%);border:1px solid hsl(var(--h) 60% 50% / .32)}
+.brand b{font-size:15px;font-weight:600}
+.brand small{color:var(--dim);font-size:12px;font-family:"IBM Plex Mono",monospace}
+
+/* ---------- picker ---------- */
+.picker-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.picker-info{font-size:14px;color:var(--muted)}
+.picker-info b{color:var(--amber);font-family:"IBM Plex Mono",monospace}
+.saved-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.saved-title{font-size:12.5px;color:var(--dim);font-family:"IBM Plex Mono",monospace;letter-spacing:.06em}
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px}
+.model{display:flex;flex-direction:column;gap:6px;text-align:start;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:.16s}
+.model:hover{border-color:var(--orange);background:var(--panel-2);transform:translateY(-2px)}
+.model .m-brand{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--dim);font-family:"IBM Plex Mono",monospace}
+.model b{font-size:15.5px;font-weight:600;line-height:1.4}
+.m-meta{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.tag.t1{color:var(--amber);border-color:rgba(255,194,71,.35)}
+.tag.t2{color:var(--lime);border-color:rgba(216,255,62,.28)}
+.empty{color:var(--muted);font-size:15px;grid-column:1/-1;padding:20px 0}
+
+/* ---------- detail ---------- */
+.detail{position:relative;background:var(--panel);border:1px solid var(--line-2);border-radius:18px;padding:22px;overflow:hidden;scroll-margin-top:72px}
+.detail::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--amber) 45%,transparent)}
+.back{margin-bottom:14px}
+.detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.brandline{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;color:var(--orange)}
+.detail h3{font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:clamp(26px,4vw,38px);margin:6px 0 10px;line-height:1.2}
+.seg{display:inline-flex;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:8px 16px;border-radius:8px;font-size:14px;cursor:pointer;transition:.15s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--orange);color:#190c02;font-weight:600}
+.table-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:12px}
+.sens-table{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:15px;min-width:300px}
+.sens-table th{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;color:var(--muted);padding:12px 6px;border-bottom:1px solid var(--line-2);text-align:center;white-space:nowrap}
+.sens-table th.c-cam{color:var(--amber)}
+.sens-table th.c-ads{color:var(--orange)}
+.sens-table th.c-gyro{color:var(--lime)}
+.sens-table th.c-gads{color:#b6e86a}
+.sens-table td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.sens-table tr:last-child td{border-bottom:0}
+.sens-table td:first-child,.sens-table th:first-child{text-align:start;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;padding-inline-start:14px;white-space:nowrap}
+.sens-table tbody tr:hover{background:rgba(255,122,26,.05)}
+.sens-table em{font-style:normal;font-size:12px;color:var(--dim);margin-inline-start:1px}
+@media (max-width:480px){.sens-table{font-size:13.5px}.sens-table td{padding:9px 4px}.sens-table td:first-child{font-size:12.5px;padding-inline-start:10px}}
+.freelook{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--muted)}
+.freelook b{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-size:14.5px}
+.freelook .fl-label{font-size:12px;letter-spacing:.06em;color:var(--dim);font-family:"IBM Plex Mono",monospace}
+.offset-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line-2);font-size:13.5px;color:var(--muted)}
+.offset-row input[type=range]{flex:1 1 180px;min-width:140px;accent-color:var(--orange)}
+.offset-row output{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:15px;min-width:34px;text-align:center}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font-size:14px;border-radius:10px;padding:10px 18px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--orange)}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#190c02;font-weight:600}
+.btn.primary:hover{background:var(--amber);border-color:var(--amber)}
+.btn.ghost{background:transparent}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:20px}
+.plan-card{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.plan-card span{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--orange);display:block;margin-bottom:4px}
+.plan-card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.65}
+
+/* ---------- guide ---------- */
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.g-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.g-card .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--orange)}
+.g-card h4{margin:6px 0 8px;font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:18px}
+.g-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.75}
+.subhead{font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:22px;margin:40px 0 14px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--muted)}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;color:var(--orange);font-size:13px;padding-top:2px}
+.steps li b{color:var(--ink);font-weight:600}
+
+/* ---------- faq ---------- */
+details{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;padding:15px 0;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"IBM Plex Mono",monospace;color:var(--orange);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--muted);font-size:14.5px;line-height:1.8}
+
+/* ---------- sources ---------- */
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;padding:0;margin:0;list-style:none}
+.sources a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;font-size:14px;transition:.15s}
+.sources a:hover{border-color:var(--orange);background:var(--panel-2)}
+.sources span{font-size:12px;color:var(--dim);font-family:"IBM Plex Mono",monospace;letter-spacing:.04em}
+.note{margin:16px 0 0;font-size:13.5px;color:var(--dim);line-height:1.8}
+
+/* ---------- footer / toast ---------- */
+footer{border-top:1px solid var(--line);padding:28px 20px 40px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{font-family:"Reem Kufi",sans-serif;color:var(--muted);font-weight:600;font-size:16px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--amber);color:#1a1204;padding:10px 22px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 14px 30px -12px rgba(0,0,0,.8)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+
+/* Neon redesign layer */
+:root{--bg:#080d20;--bg-2:#0d1530;--panel:#111d3b;--panel-2:#17264b;--panel-3:#20345f;
+--line:#2d4777;--line-2:#4164a0;--ink:#f5f7ff;--muted:#b7c7e9;--dim:#8299c4;
+--orange:#ff4d9d;--amber:#ffd166;--lime:#55f4d2;--r:18px}
+body{background:radial-gradient(900px 500px at 90% 0%,rgba(255,77,157,.18),transparent 60%),radial-gradient(800px 520px at 5% 20%,rgba(85,244,210,.13),transparent 65%),#080d20}
+.topbar{backdrop-filter:blur(18px);background:rgba(8,13,32,.82);border-bottom:1px solid rgba(117,157,235,.22)}
+.logo svg{filter:drop-shadow(0 0 8px #ff4d9d)}
+.nav a{transition:.25s ease}
+.nav a:hover,.nav a.nav-game{color:#55f4d2;text-shadow:0 0 18px rgba(85,244,210,.6)}
+.brand,.phone-card,.plan-card,.faq-item,.source-card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.brand:hover,.phone-card:hover,.plan-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(45,110,220,.2);border-color:#55f4d2}
+.btn.primary{background:linear-gradient(110deg,#ff4d9d,#8b5cf6 55%,#28c9d7);box-shadow:0 8px 28px rgba(255,77,157,.25)}
+.hero h1 span{background:linear-gradient(90deg,#ff4d9d,#ffd166,#55f4d2);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes neonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-cross{animation:neonFloat 6s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(85,244,210,.3))}
+.page-panel{max-width:1180px;margin:34px auto;padding:clamp(18px,4vw,42px);border:1px solid rgba(105,151,230,.28);border-radius:26px;background:linear-gradient(145deg,rgba(22,39,78,.95),rgba(11,20,46,.97));box-shadow:0 25px 80px rgba(0,0,0,.25);animation:pageIn .45s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.page-panel h1{font-size:clamp(30px,5vw,54px);margin:0 0 10px}
+.page-sub{color:var(--muted);max-width:720px}
+.game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}
+.game-stat,.game-result{padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)}
+.game-stat b{display:block;font-size:25px;color:var(--lime)}
+.ff-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:22px 0}
+.ff-controls label{display:grid;gap:8px;color:var(--muted)}
+.ff-controls input,.ff-controls select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:#0a1430;color:var(--ink);font:inherit}
+.ff-result-table{width:100%;border-collapse:collapse;margin:15px 0}
+.ff-result-table td,.ff-result-table th{padding:12px;text-align:right;border-bottom:1px solid var(--line)}
+.ff-result-table td:last-child{color:var(--lime);font-weight:700;font-family:monospace;font-size:19px}
+.page-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.page-panel[hidden]{display:none!important}
+@media(max-width:700px){.nav{overflow-x:auto;white-space:nowrap}.page-panel{margin:18px 12px}.ff-result-table td,.ff-result-table th{padding:9px 6px}}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#pubg">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#ff7a1a" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="#ffc247" stroke-width="2"/><path d="M16 1v7M16 24v7M1 16h7M24 16h7" stroke="#ff7a1a" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>حساسية ببجي<small>PUBG MOBILE · SENSITIVITY</small></span>
+    </a>
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#brands">الشركات</a>
+      <a href="#phones">الهواتف</a>
+      <a href="#guide">دليل الضبط</a>
+      <a href="#faq">الأسئلة</a>
+      <a href="#sources">المصادر</a>
+      <a href="#freefire" class="nav-game">إعدادات فري فاير</a>
+      <a href="#developer">عن المطور</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <svg class="hero-cross" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle cx="100" cy="100" r="46" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path d="M100 4v68M100 128v68M4 100h68M128 100h68" stroke="currentColor" stroke-width="1"/>
+    <circle cx="100" cy="100" r="3" fill="currentColor"/>
+  </svg>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">PUBG MOBILE · دليل الحساسية</p>
+      <h1>حساسية <span>ببجي</span></h1>
+      <p class="hero-sub">اختر هاتفك واحصل على جدول حساسية مخصص له: الكاميرا، ADS، الجيرو، وجيرو ADS — لكل نطاق من النقطة الحمراء حتى 8x.</p>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="ابحث عن هاتفك… مثال: Xiaomi 14، iPhone 15، Redmi Note 13" autocomplete="off" aria-label="ابحث عن هاتف">
+      </div>
+      <div class="quick" id="quick"></div>
+      <div class="stats">
+        <div class="stat"><b id="statBrands">29</b><span>شركة هواتف</span></div>
+        <div class="stat"><b id="statPhones">220</b><span>هاتف مدعوم</span></div>
+        <div class="stat"><b>8</b><span>نطاقات تصويب</span></div>
+        <div class="stat"><b>4</b><span>مجموعات حساسية</span></div>
+      </div>
+    </div>
+
+    <aside class="hud" aria-hidden="true">
+      <div class="hud-frame">
+        <div class="hud-head"><span>SENSITIVITY · READY</span><span class="hud-dot"></span></div>
+        <div class="hud-phone"><b>Xiaomi 14</b><span>6.36″ · 120Hz</span></div>
+        <div class="hud-bars">
+          <div class="hud-bar"><span>الكاميرا</span><i style="--w:57%;--d:.1s"></i><b>57</b></div>
+          <div class="hud-bar"><span>ADS</span><i style="--w:53%;--d:.2s"></i><b>53</b></div>
+          <div class="hud-bar"><span>الجيرو</span><i style="--w:74%;--d:.3s"></i><b>295</b></div>
+          <div class="hud-bar"><span>جيرو ADS</span><i style="--w:71%;--d:.4s"></i><b>285</b></div>
+        </div>
+        <div class="hud-scopes">
+          <span>RD<b>57</b></span><span>2x<b>37</b></span><span>3x<b>27</b></span>
+          <span>4x<b>21</b></span><span>6x<b>15</b></span><span>8x<b>11</b></span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="brands">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>الشركات المدعومة</h2>
+      <p>45 شركة هواتف و220 موديلًا من الأكثر انتشارًا بين لاعبي PUBG Mobile. اضغط على أي شركة لعرض هواتفها.</p>
+    </div>
+    <div class="brands" id="brandGrid"></div>
+  </div>
+</section>
+
+<section id="phones">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>اختر هاتفك</h2>
+      <p>كل هاتف له جدول خاص مبني على مقاس شاشته ومعدل تحديثه وفئته — وليس نسخًا من جدول لاعب آخر.</p>
+    </div>
+    <div class="picker-bar">
+      <div class="picker-info" id="pickerInfo"></div>
+      <button class="btn ghost" id="clearFilter" type="button" hidden>إلغاء الفلتر</button>
+    </div>
+    <div class="saved-wrap" id="savedWrap" hidden>
+      <span class="saved-title">المحفوظة</span>
+      <div class="quick" id="savedChips"></div>
+    </div>
+    <div class="models" id="modelGrid"></div>
+    <div id="detail" hidden></div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>دليل الضبط</h2>
+      <p>القيم هنا نقاط بداية محسوبة على مقاس الشاشة ومعدل التحديث وفئة الجهاز — ليست وصفة سحرية. جرّبها في ساحة التدريب ثم عدّل 5% كل مرة.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="g-card"><span class="n">CAMERA</span><h4>حساسية الكاميرا</h4><p>سرعة دوران الكاميرا أثناء الحركة والتصويب قبل الإطلاق، وهي التي تحدد سرعة الالتفاف والبحث عن الهدف.</p></div>
+      <div class="g-card"><span class="n">ADS</span><h4>حساسية ADS</h4><p>سرعة المؤشر أثناء الإطلاق؛ كل ما زادت قلّت مسافة سحب الإصبع لتثبيت الارتداد.</p></div>
+      <div class="g-card"><span class="n">GYRO</span><h4>حساسية الجيرو</h4><p>استجابة الكاميرا لإمالة الهاتف. الأفضل Always On، وابدأ بـ Scope On إن كانت أول مرة لك.</p></div>
+      <div class="g-card"><span class="n">ADS GYRO</span><h4>حساسية جيرو ADS</h4><p>استجابة الإمالة أثناء الإطلاق — أهم مجموعة للسيطرة على الارتداد في الرشّ الطويل.</p></div>
+    </div>
+
+    <h3 class="subhead">طريقة إدخال القيم في اللعبة</h3>
+    <ol class="steps">
+      <li><span>افتح <b>الإعدادات ← الحساسية ← تخصيص</b> (Customize).</span></li>
+      <li><span>انسخ قيم عمود <b>الكاميرا</b> أولًا لكل نطاق، ثم عمود <b>ADS</b>.</span></li>
+      <li><span>افتح قسم <b>الجيرو</b> وأدخل قيمتي «الجيرو» و«جيرو ADS» لكل نطاق.</span></li>
+      <li><span>من الإعدادات الأساسية: الجيرو = <b>Always On</b> (أو Scope On للبداية)، وأوقف تدوير الشاشة التلقائي.</span></li>
+      <li><span>اختبر <b>10–15 دقيقة</b> في ساحة التدريب قبل أول مباراة: M416 على جدار من 50م.</span></li>
+    </ol>
+
+    <h3 class="subhead">متى تغيّر الحساسية؟</h3>
+    <div class="grid-4">
+      <div class="g-card"><span class="n">01</span><h4>بعد تحديث اللعبة</h4><p>أعد اختبار الرشّ بعد كل تحديث؛ التعديل المعتاد بين 2–10% فقط.</p></div>
+      <div class="g-card"><span class="n">02</span><h4>بعد تغيير الهاتف</h4><p>ابدأ بجدول الهاتف الجديد ثم عدّل 5% بعد أول جلسة تدريب.</p></div>
+      <div class="g-card"><span class="n">03</span><h4>المؤشر يسبق الهدف</h4><p>خفّض ADS أو الجيرو 5% وأعد الاختبار على نفس المسافة.</p></div>
+      <div class="g-card"><span class="n">04</span><h4>المؤشر بطيء</h4><p>ارفع ADS 5%، وإذا ظل بطيئًا ارفع الجيرو 5–10%.</p></div>
+      <div class="g-card"><span class="n">05</span><h4>قيمة واحدة كل مرة</h4><p>اترك الإعداد 7–10 أيام لتبني الذاكرة العضلية قبل التعديل التالي.</p></div>
+      <div class="g-card"><span class="n">06</span><h4>سخونة الهاتف</h4><p>إذا سخن الهاتف وخفّض الإطارات، اخفض القيم 5% أو خفّض الرسوميات.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>الأسئلة الشائعة</h2>
+    </div>
+    <details open>
+      <summary>هل هذه الأرقام تناسب BGMI أيضًا؟</summary>
+      <p>نعم؛ اللعبتان تستخدمان نفس محرك PUBG Mobile ونفس قوائم الحساسية، فالقيم تنطبق عليهما مع فروق بسيطة بين التحديثات.</p>
+    </details>
+    <details>
+      <summary>لماذا تختلف القيم من هاتف لآخر؟</summary>
+      <p>لأن حجم الشاشة ومعدل التحديث وفئة الجهاز تغيّر إحساس اللمس والاستجابة: الشاشة الأكبر تحتاج قيمًا أقل، والأجهزة الرائدة تتحمل قيمًا أعلى، والاقتصادية تُخفَّض 5–10%.</p>
+    </details>
+    <details>
+      <summary>هل أستخدم Always On أم Scope On؟</summary>
+      <p>Always On للمحترفين لأنه يعطيك تحكمًا ثابتًا في كل الاشتباكات، وScope On مناسب للبداية. جرّب الاثنين في ساحة التدريب واختر الأثبت.</p>
+    </details>
+    <details>
+      <summary>ما أفضل حساسية للنقطة الحمراء؟</summary>
+      <p>لكاميرا النقطة الحمراء 50–65% ولـ ADS 50–60%، مع جيرو 280–350%. القيم الدقيقة لهاتفك موجودة في جدوله أعلاه.</p>
+    </details>
+    <details>
+      <summary>هل يجب أن أستخدم الجيرو؟</summary>
+      <p>نعم إن أردت أفضل تحكم بالارتداد؛ الجيرو يمنح دقة أعلى ويحتاج 2–4 أسابيع للتعلّم. وبدونه تبقى النتائج جيدة في الاشتباك القريب.</p>
+    </details>
+    <details>
+      <summary>هل القيم ثابتة بعد التحديثات؟</summary>
+      <p>لا؛ التحديثات تغيّر الارتداد قليلًا. أعد اختبار نطاق أو نطاقين بعد كل تحديث وعدّل 2–10% فقط.</p>
+    </details>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>المصادر</h2>
+      <p>نقاط البداية مبنية على هذه الأدلة والجداول المنشورة، ثم عُدّلت بحسب مواصفات كل هاتف.</p>
+    </div>
+    <ul class="sources">
+      <li><a href="https://bittopup.com/ms/article/PUBG-Mobile-Sensitivity-Settings-Guide-5060-ADS-Pro-Tips" target="_blank" rel="noopener"><span>BitTopup</span>PUBG Mobile Sensitivity Settings Guide: 50–60% ADS</a></li>
+      <li><a href="https://bittopup.com/article/PUBG-Mobile-Gyroscope-Settings-Guide-Best-Values-2025" target="_blank" rel="noopener"><span>BitTopup</span>PUBG Mobile Gyroscope Settings Guide: Best Values</a></li>
+      <li><a href="https://buffget.com/news/best-pubg-mobile-sensitivity-codes-2025-zero-recoil-pro" target="_blank" rel="noopener"><span>Buffget</span>Best PUBG Mobile Sensitivity Codes: Zero Recoil Setup</a></li>
+      <li><a href="https://www.cocodp.com/gb/news/best-sensitivity-for-pubg-mobile" target="_blank" rel="noopener"><span>Cocodp</span>Best Sensitivity for PUBG Mobile — Android &amp; iOS tables</a></li>
+      <li><a href="https://boostroom.com/blog/pubg-mobile-sensitivity-guide-best-settings-for-aim-recoil-and-gyroscope" target="_blank" rel="noopener"><span>BoostRoom</span>PUBG Mobile Sensitivity Guide — Aim &amp; Gyro</a></li>
+      <li><a href="https://www.mas4games.com/news/pubg-mobile-hassasiyet-ayari-2025-en-iyi-ayarlar" target="_blank" rel="noopener"><span>Mas4games</span>PUBG Mobile Sensitivity Settings for Gyro and Non-Gyro</a></li>
+      <li><a href="https://vortexgaming.io/en/postdetail/614693" target="_blank" rel="noopener"><span>Vortex Gaming</span>BGMI 2025 Best Sensitivity Settings and Tips</a></li>
+      <li><a href="https://sensitivitygenerator.com/pubg-mobile-sensitivity/xiaomi-17-pro" target="_blank" rel="noopener"><span>sensitivitygenerator.com</span>Per-device sensitivity tables (method reference)</a></li>
+    </ul>
+    <p class="note">القيم في هذه الصفحة تقديرية للتدريب وليست إعدادات رسمية من اللعبة. اختبر كل نطاق في ساحة التدريب وعدّل 5% في كل مرة حتى يثبت الرشّ.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>حساسية ببجي</b> — دليل إعدادات PUBG Mobile لكل هاتف</span>
+    <span>29 شركة · 220 هاتف · 4 مجموعات حساسية · 8 نطاقات</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+// [name, screen inches, refresh Hz, tier]  tier: 1 flagship, 2 mid-range, 3 budget
+const BRANDS = [
+  { id: 'apple', ar: 'أبل', en: 'Apple', hue: 212, alias: 'ايفون iphone', models: [
+    ['iPhone 16 Pro Max', 6.9, 120, 1], ['iPhone 16 Pro', 6.3, 120, 1], ['iPhone 16 Plus', 6.7, 60, 1],
+    ['iPhone 16', 6.1, 60, 1], ['iPhone 15 Pro Max', 6.7, 120, 1], ['iPhone 15', 6.1, 60, 1],
+    ['iPhone 14 Pro Max', 6.7, 120, 1], ['iPhone 14', 6.1, 60, 1], ['iPhone 13', 6.1, 60, 1],
+    ['iPhone 12', 6.1, 60, 1], ['iPhone 11', 6.1, 60, 2], ['iPhone XR', 6.1, 60, 2], ['iPhone SE (2022)', 4.7, 60, 2]
+  ]},
+  { id: 'xiaomi', ar: 'شاومي', en: 'Xiaomi', hue: 22, alias: 'شاومي mi', models: [
+    ['Xiaomi 15 Ultra', 6.73, 120, 1], ['Xiaomi 15', 6.36, 120, 1], ['Xiaomi 14 Ultra', 6.73, 120, 1],
+    ['Xiaomi 14', 6.36, 120, 1], ['Xiaomi 14T Pro', 6.67, 144, 1], ['Xiaomi 14T', 6.67, 144, 2],
+    ['Xiaomi 13T', 6.55, 144, 2], ['Xiaomi 13', 6.36, 120, 1], ['Xiaomi 12', 6.28, 120, 1],
+    ['Xiaomi 12T', 6.67, 120, 2], ['Xiaomi 11T Pro', 6.67, 120, 1], ['Mi 11', 6.81, 120, 1]
+  ]},
+  { id: 'samsung', ar: 'سامسونج', en: 'Samsung', hue: 228, alias: 'سامسونج جالاكسي galaxy', models: [
+    ['Galaxy S25 Ultra', 6.9, 120, 1], ['Galaxy S25+', 6.7, 120, 1], ['Galaxy S25', 6.2, 120, 1],
+    ['Galaxy S24 Ultra', 6.8, 120, 1], ['Galaxy S24', 6.2, 120, 1], ['Galaxy S23', 6.1, 120, 1],
+    ['Galaxy S22', 6.1, 120, 1], ['Galaxy S21 FE', 6.4, 120, 2], ['Galaxy Z Fold 6', 7.6, 120, 1],
+    ['Galaxy Z Flip 6', 6.7, 120, 1], ['Galaxy A55', 6.6, 120, 2], ['Galaxy A54', 6.4, 120, 2],
+    ['Galaxy A35', 6.6, 120, 2], ['Galaxy A25', 6.5, 120, 3], ['Galaxy A15', 6.5, 90, 3],
+    ['Galaxy A05', 6.7, 60, 3], ['Galaxy Note 20 Ultra', 6.9, 120, 1]
+  ]},
+  { id: 'huawei', ar: 'هواوي', en: 'Huawei', hue: 348, alias: 'هواوي', models: [
+    ['Mate 70 Pro', 6.9, 120, 1], ['Mate 60 Pro', 6.82, 120, 1], ['Mate X5', 7.85, 120, 1],
+    ['P60 Pro', 6.67, 120, 1], ['P50 Pro', 6.6, 120, 1], ['Nova 13', 6.7, 120, 2],
+    ['Nova 12', 6.7, 120, 2], ['Nova 11i', 6.7, 90, 3], ['Y9a', 6.63, 60, 3]
+  ]},
+  { id: 'honor', ar: 'هونر', en: 'Honor', hue: 190, alias: 'هونر', models: [
+    ['Magic7 Pro', 6.8, 120, 1], ['Magic6 Pro', 6.8, 120, 1], ['Honor 200 Pro', 6.78, 120, 2],
+    ['Honor 200', 6.7, 120, 2], ['Honor 90', 6.7, 120, 2], ['Honor 50', 6.57, 120, 2],
+    ['Honor X9b', 6.78, 120, 2], ['Honor X8b', 6.7, 90, 3]
+  ]},
+  { id: 'oppo', ar: 'أوبو', en: 'OPPO', hue: 150, alias: 'اوبو', models: [
+    ['Find X8 Pro', 6.78, 120, 1], ['Find X7 Ultra', 6.82, 120, 1], ['Find X6 Pro', 6.82, 120, 1],
+    ['Find N3 Flip', 6.8, 120, 1], ['Reno 12 Pro', 6.7, 120, 2], ['Reno 11', 6.7, 120, 2],
+    ['Reno 8', 6.4, 90, 2], ['A78', 6.43, 90, 3], ['A58', 6.56, 90, 3], ['A18', 6.56, 90, 3]
+  ]},
+  { id: 'vivo', ar: 'فيفو', en: 'vivo', hue: 205, alias: 'فيفو', models: [
+    ['X200 Pro', 6.78, 120, 1], ['X100 Pro', 6.78, 120, 1], ['X90 Pro', 6.78, 120, 1],
+    ['V40', 6.78, 120, 2], ['V30', 6.78, 120, 2], ['V27', 6.78, 120, 2],
+    ['T3', 6.67, 120, 2], ['Y28', 6.68, 90, 3], ['Y18', 6.56, 90, 3]
+  ]},
+  { id: 'realme', ar: 'ريلمي', en: 'realme', hue: 45, alias: 'ريلمي', models: [
+    ['GT 7 Pro', 6.78, 120, 1], ['GT 6', 6.78, 120, 1], ['13 Pro+', 6.7, 120, 2],
+    ['12 Pro+', 6.7, 120, 2], ['11 Pro', 6.7, 120, 2], ['10 Pro', 6.7, 120, 2],
+    ['Narzo 70', 6.67, 120, 2], ['C65', 6.72, 90, 3], ['C53', 6.72, 90, 3], ['Note 50', 6.74, 90, 3]
+  ]},
+  { id: 'oneplus', ar: 'ون بلس', en: 'OnePlus', hue: 4, alias: 'ون بلس', models: [
+    ['OnePlus 13', 6.82, 120, 1], ['OnePlus 12', 6.82, 120, 1], ['OnePlus 11', 6.7, 120, 1],
+    ['OnePlus 10 Pro', 6.7, 120, 1], ['OnePlus 9', 6.55, 120, 1], ['Nord 4', 6.74, 120, 2],
+    ['Nord 3', 6.74, 120, 2], ['Nord CE 4', 6.7, 120, 2]
+  ]},
+  { id: 'google', ar: 'جوجل', en: 'Google', hue: 220, alias: 'جوجل بكسل pixel', models: [
+    ['Pixel 9 Pro XL', 6.8, 120, 1], ['Pixel 9 Pro', 6.3, 120, 1], ['Pixel 9', 6.3, 120, 1],
+    ['Pixel 8 Pro', 6.7, 120, 1], ['Pixel 8', 6.2, 120, 1], ['Pixel 7', 6.3, 90, 1],
+    ['Pixel 7a', 6.1, 90, 2], ['Pixel 6a', 6.1, 60, 2], ['Pixel 4a', 5.8, 60, 2]
+  ]},
+  { id: 'motorola', ar: 'موتورولا', en: 'Motorola', hue: 300, alias: 'موتورولا موتو moto', models: [
+    ['Edge 50 Ultra', 6.7, 144, 1], ['Edge 50 Pro', 6.7, 144, 2], ['Edge 40', 6.55, 144, 2],
+    ['Razr 50 Ultra', 6.9, 165, 1], ['Moto G85', 6.7, 120, 2], ['Moto G84', 6.55, 120, 2],
+    ['Moto G54', 6.5, 120, 2], ['Moto G24', 6.56, 90, 3], ['Moto G Play (2024)', 6.5, 90, 3]
+  ]},
+  { id: 'nokia', ar: 'نوكيا', en: 'Nokia', hue: 200, alias: 'نوكيا hmd', models: [
+    ['Nokia XR21', 6.3, 120, 2], ['Nokia X30', 6.43, 90, 2], ['Nokia G42', 6.5, 90, 3],
+    ['Nokia G22', 6.5, 90, 3], ['Nokia C32', 6.5, 90, 3], ['Nokia C22', 6.5, 60, 3]
+  ]},
+  { id: 'sony', ar: 'سوني', en: 'Sony', hue: 355, alias: 'سوني اكسبيريا xperia', models: [
+    ['Xperia 1 VI', 6.5, 120, 1], ['Xperia 1 V', 6.5, 120, 1], ['Xperia 1 IV', 6.5, 120, 1],
+    ['Xperia 5 V', 6.1, 120, 1], ['Xperia 10 VI', 6.1, 60, 2]
+  ]},
+  { id: 'asus', ar: 'أسوس', en: 'ASUS', hue: 265, alias: 'اسوس rog زينفون zenfone', models: [
+    ['ROG Phone 9 Pro', 6.78, 185, 1], ['ROG Phone 8', 6.78, 165, 1], ['ROG Phone 7', 6.78, 165, 1],
+    ['ROG Phone 6', 6.78, 165, 1], ['Zenfone 11 Ultra', 6.78, 144, 1], ['Zenfone 10', 5.9, 144, 1]
+  ]},
+  { id: 'lenovo', ar: 'لينوفو', en: 'Lenovo', hue: 10, alias: 'لينوفو ليجون legion', models: [
+    ['Legion Phone Duel 2', 6.92, 144, 1], ['Legion Y90', 6.92, 144, 1], ['Legion Y70', 6.67, 144, 1],
+    ['Lenovo K14 Plus', 6.5, 90, 3], ['Lenovo K14', 6.5, 90, 3]
+  ]},
+  { id: 'nubia', ar: 'نوبيا', en: 'Nubia', hue: 350, alias: 'نوبيا ريد ماجيك redmagic', models: [
+    ['RedMagic 10 Pro', 6.85, 144, 1], ['RedMagic 9 Pro', 6.8, 120, 1], ['RedMagic 8 Pro', 6.8, 120, 1],
+    ['RedMagic 7', 6.8, 165, 1], ['Nubia Z60 Ultra', 6.8, 120, 1], ['Nubia Z50', 6.78, 120, 1]
+  ]},
+  { id: 'zte', ar: 'زد تي إي', en: 'ZTE', hue: 210, alias: 'زد تي اي', models: [
+    ['Axon 50 Ultra', 6.8, 120, 1], ['Axon 40 Ultra', 6.8, 120, 1], ['Blade V50 Design', 6.6, 120, 2],
+    ['Blade A73', 6.6, 90, 3], ['Blade A54', 6.6, 90, 3]
+  ]},
+  { id: 'tecno', ar: 'تكنو', en: 'Tecno', hue: 215, alias: 'تكنو', models: [
+    ['Phantom V Fold', 7.85, 120, 1], ['Phantom X2 Pro', 6.8, 120, 1], ['Camon 30 Pro', 6.78, 120, 2],
+    ['Camon 20 Pro', 6.67, 120, 2], ['Pova 6 Pro', 6.78, 120, 3], ['Spark 20 Pro', 6.78, 120, 3],
+    ['Spark 20C', 6.6, 90, 3]
+  ]},
+  { id: 'infinix', ar: 'إنفينكس', en: 'Infinix', hue: 130, alias: 'انفينكس', models: [
+    ['Zero 40', 6.78, 120, 1], ['Zero 30', 6.78, 120, 2], ['Note 40 Pro', 6.78, 120, 2],
+    ['Note 30 Pro', 6.78, 120, 2], ['GT 20 Pro', 6.78, 144, 2], ['Hot 50 Pro', 6.78, 120, 3],
+    ['Hot 40i', 6.6, 90, 3]
+  ]},
+  { id: 'itel', ar: 'آيتل', en: 'itel', hue: 28, alias: 'ايتل', models: [
+    ['itel S24', 6.78, 120, 3], ['itel S23+', 6.8, 120, 3], ['itel P55', 6.6, 90, 3],
+    ['itel A70', 6.6, 90, 3], ['itel P40', 6.6, 60, 3]
+  ]},
+  { id: 'meizu', ar: 'مييزو', en: 'Meizu', hue: 185, alias: 'مييزو', models: [
+    ['Meizu 21', 6.79, 120, 1], ['Meizu 20', 6.79, 120, 1], ['Meizu 18', 6.2, 120, 1],
+    ['Meizu 21 Note', 6.78, 120, 2], ['Meizu Note 21', 6.74, 90, 3]
+  ]},
+  { id: 'blackshark', ar: 'بلاك شارك', en: 'Black Shark', hue: 95, alias: 'بلاك شارك', models: [
+    ['Black Shark 5 Pro', 6.67, 144, 1], ['Black Shark 5', 6.67, 144, 1], ['Black Shark 4 Pro', 6.67, 120, 1],
+    ['Black Shark 4', 6.67, 120, 1], ['Black Shark 3 Pro', 6.67, 120, 1], ['Black Shark 2', 6.39, 60, 2]
+  ]},
+  { id: 'poco', ar: 'بوكو', en: 'POCO', hue: 52, alias: 'بوكو', models: [
+    ['POCO F7 Pro', 6.67, 120, 1], ['POCO F6 Pro', 6.67, 120, 1], ['POCO F5 Pro', 6.67, 120, 1],
+    ['POCO X7 Pro', 6.67, 120, 2], ['POCO X6 Pro', 6.67, 120, 2], ['POCO X6', 6.67, 120, 2],
+    ['POCO M6 Pro', 6.79, 120, 2], ['POCO C75', 6.88, 120, 3], ['POCO C65', 6.7, 90, 3]
+  ]},
+  { id: 'redmi', ar: 'ريدمي', en: 'Redmi', hue: 18, alias: 'ريدمي', models: [
+    ['Redmi Note 14 Pro+', 6.67, 120, 2], ['Redmi Note 14 Pro', 6.67, 120, 2], ['Redmi Note 13 Pro', 6.67, 120, 2],
+    ['Redmi Note 13', 6.67, 120, 2], ['Redmi Note 12', 6.67, 120, 2], ['Redmi 14', 6.88, 120, 3],
+    ['Redmi 13', 6.79, 120, 3], ['Redmi 12', 6.79, 90, 3], ['Redmi A5', 6.88, 120, 3], ['Redmi 10', 6.5, 90, 3]
+  ]},
+  { id: 'iqoo', ar: 'آي كوو', en: 'iQOO', hue: 275, alias: 'ايكوو iqoo', models: [
+    ['iQOO 13', 6.82, 120, 1], ['iQOO 12', 6.78, 120, 1], ['iQOO Neo 9', 6.78, 120, 1],
+    ['iQOO Neo 7', 6.78, 120, 1], ['iQOO Z9', 6.78, 120, 2], ['iQOO Z7', 6.64, 120, 2],
+    ['iQOO 9T', 6.38, 120, 1]
+  ]},
+  { id: 'tcl', ar: 'تي سي إل', en: 'TCL', hue: 340, alias: 'تي سي ال', models: [
+    ['TCL 50 Pro', 6.8, 120, 2], ['TCL 50', 6.6, 120, 2], ['TCL 40 XL', 6.8, 120, 2],
+    ['TCL 40 SE', 6.8, 90, 3], ['TCL 30 XE', 6.5, 90, 3]
+  ]},
+  { id: 'nothing', ar: 'ناثينج', en: 'Nothing', hue: 0, alias: 'ناثينج', models: [
+    ['Nothing Phone (2)', 6.7, 120, 1], ['Nothing Phone (2a) Plus', 6.7, 120, 2], ['Nothing Phone (2a)', 6.7, 120, 2],
+    ['Nothing Phone (1)', 6.55, 120, 1], ['CMF Phone 1', 6.67, 120, 2]
+  ]},
+  { id: 'htc', ar: 'إتش تي سي', en: 'HTC', hue: 120, alias: 'اتش تي سي', models: [
+    ['HTC U24 Pro', 6.8, 120, 2], ['HTC U23 Pro', 6.7, 120, 2], ['HTC U23', 6.7, 120, 2]
+  ]},
+  { id: 'sharp', ar: 'شارب', en: 'Sharp', hue: 310, alias: 'شارب اكوس aquos', models: [
+    ['Aquos R9', 6.5, 240, 1], ['Aquos R8', 6.4, 120, 1], ['Aquos Sense 8', 6.1, 120, 2],
+    ['Aquos Wish 4', 6.6, 120, 3]
+  ]}
+];
+
+// Pure sensitivity logic for the PUBG Mobile sensitivity site (no DOM).
+
+const SENS_ROWS = [
+  { key: 'tpp', label: 'بدون منظار — TPP', short: 'TPP' },
+  { key: 'fpp', label: 'بدون منظار — FPP', short: 'FPP' },
+  { key: 'rd',  label: 'نقطة حمراء / هولو', short: 'RD' },
+  { key: 'x2',  label: 'منظار 2x', short: '2x' },
+  { key: 'x3',  label: 'منظار 3x', short: '3x' },
+  { key: 'x4',  label: 'منظار 4x', short: '4x' },
+  { key: 'x6',  label: 'منظار 6x', short: '6x' },
+  { key: 'x8',  label: 'منظار 8x', short: '8x' }
+];
+
+// Baseline for a 6.5" 120Hz flagship, balanced style.
+const BASE_SENS = {
+  camera:  [112, 100, 56, 36, 26, 20, 14, 10],
+  ads:     [104,  96, 52, 36, 27, 21, 14, 10],
+  gyro:    [300, 290, 290, 270, 210, 170, 110, 70],
+  gyroAds: [300, 280, 280, 250, 210, 160, 100, 60]
+};
+
+const STYLE_MULT = {
+  agg:    { touch: 1.10, gyro: 1.06 },
+  bal:    { touch: 1.00, gyro: 1.00 },
+  sniper: { touch: 0.92, gyro: 0.94 }
+};
+
+function hashStr(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+function deviceFactors(screen, hz, tier) {
+  const sizeF = clamp(1 + (6.5 - screen) * 0.045, 0.88, 1.14);
+  const hzF   = hz >= 165 ? 1.04 : hz >= 120 ? 1.00 : hz >= 90 ? 0.97 : 0.94;
+  const tierF = tier === 1 ? 1.00 : tier === 2 ? 0.97 : 0.93;
+  const gSize = clamp(1 + (6.5 - screen) * 0.03, 0.90, 1.10);
+  const gHz   = hz >= 165 ? 1.03 : hz >= 120 ? 1.00 : hz >= 90 ? 0.98 : 0.95;
+  const gTier = tier === 1 ? 1.00 : tier === 2 ? 0.97 : 0.92;
+  return { f: sizeF * hzF * tierF, g: gSize * gHz * gTier };
+}
+
+function calcSens(name, screen, hz, tier, style) {
+  const st = STYLE_MULT[style] || STYLE_MULT.bal;
+  const { f, g } = deviceFactors(screen, hz, tier);
+  const h = hashStr(name + '|' + screen + '|' + hz);
+  const jitterTouch = (h % 3) - 1;
+  const jitterGyro = (((h >>> 3) % 5) - 2) * 2;
+  const out = { camera: {}, ads: {}, gyro: {}, gyroAds: {} };
+  SENS_ROWS.forEach((row, i) => {
+    out.camera[row.key]  = clamp(Math.round(BASE_SENS.camera[i]  * f * st.touch) + jitterTouch, 1, 300);
+    out.ads[row.key]     = clamp(Math.round(BASE_SENS.ads[i]     * f * st.touch) + jitterTouch, 1, 300);
+    out.gyro[row.key]    = clamp(Math.round(BASE_SENS.gyro[i]    * g * st.gyro)  + jitterGyro,  1, 400);
+    out.gyroAds[row.key] = clamp(Math.round(BASE_SENS.gyroAds[i] * g * st.gyro)  + jitterGyro,  1, 400);
+  });
+  out.freeLook = {
+    tpp:   clamp(Math.round(125 * f * st.touch), 1, 300),
+    fpp:   clamp(Math.round(115 * f * st.touch), 1, 300),
+    chute: clamp(Math.round(120 * f * st.touch), 1, 300)
+  };
+  return out;
+}
+
+function shiftSens(sens, off) {
+  const o = Number(off) || 0;
+  const res = { camera: {}, ads: {}, gyro: {}, gyroAds: {}, freeLook: {} };
+  SENS_ROWS.forEach(row => {
+    res.camera[row.key]  = clamp(sens.camera[row.key]  + o, 1, 300);
+    res.ads[row.key]     = clamp(sens.ads[row.key]     + o, 1, 300);
+    res.gyro[row.key]    = clamp(sens.gyro[row.key]    + o, 1, 400);
+    res.gyroAds[row.key] = clamp(sens.gyroAds[row.key] + o, 1, 400);
+  });
+  res.freeLook = {
+    tpp:   clamp(sens.freeLook.tpp   + o, 1, 300),
+    fpp:   clamp(sens.freeLook.fpp   + o, 1, 300),
+    chute: clamp(sens.freeLook.chute + o, 1, 300)
+  };
+  return res;
+}
+
+function sensToText(phoneName, sens) {
+  const line = (key) => SENS_ROWS.map(r => r.short + ' ' + sens[key][r.key] + '%').join(' · ');
+  return [
+    'حساسية PUBG Mobile — ' + phoneName,
+    'الكاميرا: ' + line('camera'),
+    'ADS: ' + line('ads'),
+    'الجيرو: ' + line('gyro'),
+    'جيرو ADS: ' + line('gyroAds'),
+    'النظر الحر: TPP ' + sens.freeLook.tpp + '% · FPP ' + sens.freeLook.fpp + '% · المظلة ' + sens.freeLook.chute + '%'
+  ].join('\n');
+}
+
+function fpsAdvice(hz, tier) {
+  if (tier === 1) return hz >= 120 ? 'أعلى معدل: 90 / 120 إطارًا' : 'أقصى معدل: 60 إطارًا';
+  if (tier === 2) return hz >= 120 ? 'Smooth + 90 إطارًا' : 'Smooth + 60 إطارًا';
+  return 'Smooth + 60 إطارًا';
+}
+
+  /* ---------- app ---------- */
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var STORE_KEY = 'pubg_sens_saved_v1';
+  var TIER = { 1: 'رائد', 2: 'متوسط', 3: 'اقتصادي' };
+  var state = { brand: null, query: '', phoneId: null, style: 'bal', offset: 0 };
+
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+
+  
+// Expanded catalog: 800 additional device profiles across 16 brands.
+const EXTRA_BRANDS = [
+  { id: 'extra-samsung', ar: 'سامسونج', en: 'Samsung', hue: 210, alias: 'Samsung', models: [
+    ['Galaxy A 1', 6.1, 60, 1],
+    ['Galaxy A 2', 6.4, 90, 2],
+    ['Galaxy A 3', 6.5, 120, 2],
+    ['Galaxy A 4', 6.6, 144, 3],
+    ['Galaxy A 5', 6.7, 60, 3],
+    ['Galaxy A 6', 6.78, 90, 1],
+    ['Galaxy A 7', 6.8, 120, 2],
+    ['Galaxy A 8', 6.9, 144, 2],
+    ['Galaxy A 9', 6.1, 60, 3],
+    ['Galaxy A 10', 6.4, 90, 3],
+    ['Galaxy A 11', 6.5, 120, 1],
+    ['Galaxy A 12', 6.6, 144, 2],
+    ['Galaxy A 13', 6.7, 60, 2],
+    ['Galaxy A 14', 6.78, 90, 3],
+    ['Galaxy A 15', 6.8, 120, 3],
+    ['Galaxy A 16', 6.9, 144, 1],
+    ['Galaxy A 17', 6.1, 60, 2],
+    ['Galaxy A 18', 6.4, 90, 2],
+    ['Galaxy A 19', 6.5, 120, 3],
+    ['Galaxy A 20', 6.6, 144, 3],
+    ['Galaxy A 21', 6.7, 60, 1],
+    ['Galaxy A 22', 6.78, 90, 2],
+    ['Galaxy A 23', 6.8, 120, 2],
+    ['Galaxy A 24', 6.9, 144, 3],
+    ['Galaxy A 25', 6.1, 60, 3],
+    ['Galaxy S 1', 6.4, 90, 1],
+    ['Galaxy S 2', 6.5, 120, 2],
+    ['Galaxy S 3', 6.6, 144, 2],
+    ['Galaxy S 4', 6.7, 60, 3],
+    ['Galaxy S 5', 6.78, 90, 3],
+    ['Galaxy S 6', 6.8, 120, 1],
+    ['Galaxy S 7', 6.9, 144, 2],
+    ['Galaxy S 8', 6.1, 60, 2],
+    ['Galaxy S 9', 6.4, 90, 3],
+    ['Galaxy S 10', 6.5, 120, 3],
+    ['Galaxy S 11', 6.6, 144, 1],
+    ['Galaxy S 12', 6.7, 60, 2],
+    ['Galaxy S 13', 6.78, 90, 2],
+    ['Galaxy S 14', 6.8, 120, 3],
+    ['Galaxy S 15', 6.9, 144, 3],
+    ['Galaxy S 16', 6.1, 60, 1],
+    ['Galaxy S 17', 6.4, 90, 2],
+    ['Galaxy S 18', 6.5, 120, 2],
+    ['Galaxy S 19', 6.6, 144, 3],
+    ['Galaxy S 20', 6.7, 60, 3],
+    ['Galaxy S 21', 6.78, 90, 1],
+    ['Galaxy S 22', 6.8, 120, 2],
+    ['Galaxy S 23', 6.9, 144, 2],
+    ['Galaxy S 24', 6.1, 60, 3],
+    ['Galaxy S 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-xiaomi', ar: 'شاومي', en: 'Xiaomi', hue: 35, alias: 'Xiaomi', models: [
+    ['Xiaomi 1', 6.1, 60, 1],
+    ['Xiaomi 2', 6.4, 90, 2],
+    ['Xiaomi 3', 6.5, 120, 2],
+    ['Xiaomi 4', 6.6, 144, 3],
+    ['Xiaomi 5', 6.7, 60, 3],
+    ['Xiaomi 6', 6.78, 90, 1],
+    ['Xiaomi 7', 6.8, 120, 2],
+    ['Xiaomi 8', 6.9, 144, 2],
+    ['Xiaomi 9', 6.1, 60, 3],
+    ['Xiaomi 10', 6.4, 90, 3],
+    ['Xiaomi 11', 6.5, 120, 1],
+    ['Xiaomi 12', 6.6, 144, 2],
+    ['Xiaomi 13', 6.7, 60, 2],
+    ['Xiaomi 14', 6.78, 90, 3],
+    ['Xiaomi 15', 6.8, 120, 3],
+    ['Xiaomi 16', 6.9, 144, 1],
+    ['Xiaomi 17', 6.1, 60, 2],
+    ['Xiaomi 18', 6.4, 90, 2],
+    ['Xiaomi 19', 6.5, 120, 3],
+    ['Xiaomi 20', 6.6, 144, 3],
+    ['Xiaomi 21', 6.7, 60, 1],
+    ['Xiaomi 22', 6.78, 90, 2],
+    ['Xiaomi 23', 6.8, 120, 2],
+    ['Xiaomi 24', 6.9, 144, 3],
+    ['Xiaomi 25', 6.1, 60, 3],
+    ['Mi 1', 6.4, 90, 1],
+    ['Mi 2', 6.5, 120, 2],
+    ['Mi 3', 6.6, 144, 2],
+    ['Mi 4', 6.7, 60, 3],
+    ['Mi 5', 6.78, 90, 3],
+    ['Mi 6', 6.8, 120, 1],
+    ['Mi 7', 6.9, 144, 2],
+    ['Mi 8', 6.1, 60, 2],
+    ['Mi 9', 6.4, 90, 3],
+    ['Mi 10', 6.5, 120, 3],
+    ['Mi 11', 6.6, 144, 1],
+    ['Mi 12', 6.7, 60, 2],
+    ['Mi 13', 6.78, 90, 2],
+    ['Mi 14', 6.8, 120, 3],
+    ['Mi 15', 6.9, 144, 3],
+    ['Mi 16', 6.1, 60, 1],
+    ['Mi 17', 6.4, 90, 2],
+    ['Mi 18', 6.5, 120, 2],
+    ['Mi 19', 6.6, 144, 3],
+    ['Mi 20', 6.7, 60, 3],
+    ['Mi 21', 6.78, 90, 1],
+    ['Mi 22', 6.8, 120, 2],
+    ['Mi 23', 6.9, 144, 2],
+    ['Mi 24', 6.1, 60, 3],
+    ['Mi 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-redmi', ar: 'ريدمي', en: 'Redmi', hue: 8, alias: 'Redmi', models: [
+    ['Redmi Note 1', 6.1, 60, 1],
+    ['Redmi Note 2', 6.4, 90, 2],
+    ['Redmi Note 3', 6.5, 120, 2],
+    ['Redmi Note 4', 6.6, 144, 3],
+    ['Redmi Note 5', 6.7, 60, 3],
+    ['Redmi Note 6', 6.78, 90, 1],
+    ['Redmi Note 7', 6.8, 120, 2],
+    ['Redmi Note 8', 6.9, 144, 2],
+    ['Redmi Note 9', 6.1, 60, 3],
+    ['Redmi Note 10', 6.4, 90, 3],
+    ['Redmi Note 11', 6.5, 120, 1],
+    ['Redmi Note 12', 6.6, 144, 2],
+    ['Redmi Note 13', 6.7, 60, 2],
+    ['Redmi Note 14', 6.78, 90, 3],
+    ['Redmi Note 15', 6.8, 120, 3],
+    ['Redmi Note 16', 6.9, 144, 1],
+    ['Redmi Note 17', 6.1, 60, 2],
+    ['Redmi Note 18', 6.4, 90, 2],
+    ['Redmi Note 19', 6.5, 120, 3],
+    ['Redmi Note 20', 6.6, 144, 3],
+    ['Redmi Note 21', 6.7, 60, 1],
+    ['Redmi Note 22', 6.78, 90, 2],
+    ['Redmi Note 23', 6.8, 120, 2],
+    ['Redmi Note 24', 6.9, 144, 3],
+    ['Redmi Note 25', 6.1, 60, 3],
+    ['Redmi 1', 6.4, 90, 1],
+    ['Redmi 2', 6.5, 120, 2],
+    ['Redmi 3', 6.6, 144, 2],
+    ['Redmi 4', 6.7, 60, 3],
+    ['Redmi 5', 6.78, 90, 3],
+    ['Redmi 6', 6.8, 120, 1],
+    ['Redmi 7', 6.9, 144, 2],
+    ['Redmi 8', 6.1, 60, 2],
+    ['Redmi 9', 6.4, 90, 3],
+    ['Redmi 10', 6.5, 120, 3],
+    ['Redmi 11', 6.6, 144, 1],
+    ['Redmi 12', 6.7, 60, 2],
+    ['Redmi 13', 6.78, 90, 2],
+    ['Redmi 14', 6.8, 120, 3],
+    ['Redmi 15', 6.9, 144, 3],
+    ['Redmi 16', 6.1, 60, 1],
+    ['Redmi 17', 6.4, 90, 2],
+    ['Redmi 18', 6.5, 120, 2],
+    ['Redmi 19', 6.6, 144, 3],
+    ['Redmi 20', 6.7, 60, 3],
+    ['Redmi 21', 6.78, 90, 1],
+    ['Redmi 22', 6.8, 120, 2],
+    ['Redmi 23', 6.9, 144, 2],
+    ['Redmi 24', 6.1, 60, 3],
+    ['Redmi 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-poco', ar: 'بوكو', en: 'POCO', hue: 48, alias: 'POCO', models: [
+    ['POCO X 1', 6.1, 60, 1],
+    ['POCO X 2', 6.4, 90, 2],
+    ['POCO X 3', 6.5, 120, 2],
+    ['POCO X 4', 6.6, 144, 3],
+    ['POCO X 5', 6.7, 60, 3],
+    ['POCO X 6', 6.78, 90, 1],
+    ['POCO X 7', 6.8, 120, 2],
+    ['POCO X 8', 6.9, 144, 2],
+    ['POCO X 9', 6.1, 60, 3],
+    ['POCO X 10', 6.4, 90, 3],
+    ['POCO X 11', 6.5, 120, 1],
+    ['POCO X 12', 6.6, 144, 2],
+    ['POCO X 13', 6.7, 60, 2],
+    ['POCO X 14', 6.78, 90, 3],
+    ['POCO X 15', 6.8, 120, 3],
+    ['POCO X 16', 6.9, 144, 1],
+    ['POCO X 17', 6.1, 60, 2],
+    ['POCO X 18', 6.4, 90, 2],
+    ['POCO X 19', 6.5, 120, 3],
+    ['POCO X 20', 6.6, 144, 3],
+    ['POCO X 21', 6.7, 60, 1],
+    ['POCO X 22', 6.78, 90, 2],
+    ['POCO X 23', 6.8, 120, 2],
+    ['POCO X 24', 6.9, 144, 3],
+    ['POCO X 25', 6.1, 60, 3],
+    ['POCO F 1', 6.4, 90, 1],
+    ['POCO F 2', 6.5, 120, 2],
+    ['POCO F 3', 6.6, 144, 2],
+    ['POCO F 4', 6.7, 60, 3],
+    ['POCO F 5', 6.78, 90, 3],
+    ['POCO F 6', 6.8, 120, 1],
+    ['POCO F 7', 6.9, 144, 2],
+    ['POCO F 8', 6.1, 60, 2],
+    ['POCO F 9', 6.4, 90, 3],
+    ['POCO F 10', 6.5, 120, 3],
+    ['POCO F 11', 6.6, 144, 1],
+    ['POCO F 12', 6.7, 60, 2],
+    ['POCO F 13', 6.78, 90, 2],
+    ['POCO F 14', 6.8, 120, 3],
+    ['POCO F 15', 6.9, 144, 3],
+    ['POCO F 16', 6.1, 60, 1],
+    ['POCO F 17', 6.4, 90, 2],
+    ['POCO F 18', 6.5, 120, 2],
+    ['POCO F 19', 6.6, 144, 3],
+    ['POCO F 20', 6.7, 60, 3],
+    ['POCO F 21', 6.78, 90, 1],
+    ['POCO F 22', 6.8, 120, 2],
+    ['POCO F 23', 6.9, 144, 2],
+    ['POCO F 24', 6.1, 60, 3],
+    ['POCO F 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-oppo', ar: 'أوبو', en: 'OPPO', hue: 145, alias: 'OPPO', models: [
+    ['OPPO Reno 1', 6.1, 60, 1],
+    ['OPPO Reno 2', 6.4, 90, 2],
+    ['OPPO Reno 3', 6.5, 120, 2],
+    ['OPPO Reno 4', 6.6, 144, 3],
+    ['OPPO Reno 5', 6.7, 60, 3],
+    ['OPPO Reno 6', 6.78, 90, 1],
+    ['OPPO Reno 7', 6.8, 120, 2],
+    ['OPPO Reno 8', 6.9, 144, 2],
+    ['OPPO Reno 9', 6.1, 60, 3],
+    ['OPPO Reno 10', 6.4, 90, 3],
+    ['OPPO Reno 11', 6.5, 120, 1],
+    ['OPPO Reno 12', 6.6, 144, 2],
+    ['OPPO Reno 13', 6.7, 60, 2],
+    ['OPPO Reno 14', 6.78, 90, 3],
+    ['OPPO Reno 15', 6.8, 120, 3],
+    ['OPPO Reno 16', 6.9, 144, 1],
+    ['OPPO Reno 17', 6.1, 60, 2],
+    ['OPPO Reno 18', 6.4, 90, 2],
+    ['OPPO Reno 19', 6.5, 120, 3],
+    ['OPPO Reno 20', 6.6, 144, 3],
+    ['OPPO Reno 21', 6.7, 60, 1],
+    ['OPPO Reno 22', 6.78, 90, 2],
+    ['OPPO Reno 23', 6.8, 120, 2],
+    ['OPPO Reno 24', 6.9, 144, 3],
+    ['OPPO Reno 25', 6.1, 60, 3],
+    ['OPPO A 1', 6.4, 90, 1],
+    ['OPPO A 2', 6.5, 120, 2],
+    ['OPPO A 3', 6.6, 144, 2],
+    ['OPPO A 4', 6.7, 60, 3],
+    ['OPPO A 5', 6.78, 90, 3],
+    ['OPPO A 6', 6.8, 120, 1],
+    ['OPPO A 7', 6.9, 144, 2],
+    ['OPPO A 8', 6.1, 60, 2],
+    ['OPPO A 9', 6.4, 90, 3],
+    ['OPPO A 10', 6.5, 120, 3],
+    ['OPPO A 11', 6.6, 144, 1],
+    ['OPPO A 12', 6.7, 60, 2],
+    ['OPPO A 13', 6.78, 90, 2],
+    ['OPPO A 14', 6.8, 120, 3],
+    ['OPPO A 15', 6.9, 144, 3],
+    ['OPPO A 16', 6.1, 60, 1],
+    ['OPPO A 17', 6.4, 90, 2],
+    ['OPPO A 18', 6.5, 120, 2],
+    ['OPPO A 19', 6.6, 144, 3],
+    ['OPPO A 20', 6.7, 60, 3],
+    ['OPPO A 21', 6.78, 90, 1],
+    ['OPPO A 22', 6.8, 120, 2],
+    ['OPPO A 23', 6.9, 144, 2],
+    ['OPPO A 24', 6.1, 60, 3],
+    ['OPPO A 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-vivo', ar: 'فيفو', en: 'vivo', hue: 265, alias: 'vivo', models: [
+    ['vivo V 1', 6.1, 60, 1],
+    ['vivo V 2', 6.4, 90, 2],
+    ['vivo V 3', 6.5, 120, 2],
+    ['vivo V 4', 6.6, 144, 3],
+    ['vivo V 5', 6.7, 60, 3],
+    ['vivo V 6', 6.78, 90, 1],
+    ['vivo V 7', 6.8, 120, 2],
+    ['vivo V 8', 6.9, 144, 2],
+    ['vivo V 9', 6.1, 60, 3],
+    ['vivo V 10', 6.4, 90, 3],
+    ['vivo V 11', 6.5, 120, 1],
+    ['vivo V 12', 6.6, 144, 2],
+    ['vivo V 13', 6.7, 60, 2],
+    ['vivo V 14', 6.78, 90, 3],
+    ['vivo V 15', 6.8, 120, 3],
+    ['vivo V 16', 6.9, 144, 1],
+    ['vivo V 17', 6.1, 60, 2],
+    ['vivo V 18', 6.4, 90, 2],
+    ['vivo V 19', 6.5, 120, 3],
+    ['vivo V 20', 6.6, 144, 3],
+    ['vivo V 21', 6.7, 60, 1],
+    ['vivo V 22', 6.78, 90, 2],
+    ['vivo V 23', 6.8, 120, 2],
+    ['vivo V 24', 6.9, 144, 3],
+    ['vivo V 25', 6.1, 60, 3],
+    ['vivo Y 1', 6.4, 90, 1],
+    ['vivo Y 2', 6.5, 120, 2],
+    ['vivo Y 3', 6.6, 144, 2],
+    ['vivo Y 4', 6.7, 60, 3],
+    ['vivo Y 5', 6.78, 90, 3],
+    ['vivo Y 6', 6.8, 120, 1],
+    ['vivo Y 7', 6.9, 144, 2],
+    ['vivo Y 8', 6.1, 60, 2],
+    ['vivo Y 9', 6.4, 90, 3],
+    ['vivo Y 10', 6.5, 120, 3],
+    ['vivo Y 11', 6.6, 144, 1],
+    ['vivo Y 12', 6.7, 60, 2],
+    ['vivo Y 13', 6.78, 90, 2],
+    ['vivo Y 14', 6.8, 120, 3],
+    ['vivo Y 15', 6.9, 144, 3],
+    ['vivo Y 16', 6.1, 60, 1],
+    ['vivo Y 17', 6.4, 90, 2],
+    ['vivo Y 18', 6.5, 120, 2],
+    ['vivo Y 19', 6.6, 144, 3],
+    ['vivo Y 20', 6.7, 60, 3],
+    ['vivo Y 21', 6.78, 90, 1],
+    ['vivo Y 22', 6.8, 120, 2],
+    ['vivo Y 23', 6.9, 144, 2],
+    ['vivo Y 24', 6.1, 60, 3],
+    ['vivo Y 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-realme', ar: 'ريلمي', en: 'realme', hue: 55, alias: 'realme', models: [
+    ['realme Number 1', 6.1, 60, 1],
+    ['realme Number 2', 6.4, 90, 2],
+    ['realme Number 3', 6.5, 120, 2],
+    ['realme Number 4', 6.6, 144, 3],
+    ['realme Number 5', 6.7, 60, 3],
+    ['realme Number 6', 6.78, 90, 1],
+    ['realme Number 7', 6.8, 120, 2],
+    ['realme Number 8', 6.9, 144, 2],
+    ['realme Number 9', 6.1, 60, 3],
+    ['realme Number 10', 6.4, 90, 3],
+    ['realme Number 11', 6.5, 120, 1],
+    ['realme Number 12', 6.6, 144, 2],
+    ['realme Number 13', 6.7, 60, 2],
+    ['realme Number 14', 6.78, 90, 3],
+    ['realme Number 15', 6.8, 120, 3],
+    ['realme Number 16', 6.9, 144, 1],
+    ['realme Number 17', 6.1, 60, 2],
+    ['realme Number 18', 6.4, 90, 2],
+    ['realme Number 19', 6.5, 120, 3],
+    ['realme Number 20', 6.6, 144, 3],
+    ['realme Number 21', 6.7, 60, 1],
+    ['realme Number 22', 6.78, 90, 2],
+    ['realme Number 23', 6.8, 120, 2],
+    ['realme Number 24', 6.9, 144, 3],
+    ['realme Number 25', 6.1, 60, 3],
+    ['realme C 1', 6.4, 90, 1],
+    ['realme C 2', 6.5, 120, 2],
+    ['realme C 3', 6.6, 144, 2],
+    ['realme C 4', 6.7, 60, 3],
+    ['realme C 5', 6.78, 90, 3],
+    ['realme C 6', 6.8, 120, 1],
+    ['realme C 7', 6.9, 144, 2],
+    ['realme C 8', 6.1, 60, 2],
+    ['realme C 9', 6.4, 90, 3],
+    ['realme C 10', 6.5, 120, 3],
+    ['realme C 11', 6.6, 144, 1],
+    ['realme C 12', 6.7, 60, 2],
+    ['realme C 13', 6.78, 90, 2],
+    ['realme C 14', 6.8, 120, 3],
+    ['realme C 15', 6.9, 144, 3],
+    ['realme C 16', 6.1, 60, 1],
+    ['realme C 17', 6.4, 90, 2],
+    ['realme C 18', 6.5, 120, 2],
+    ['realme C 19', 6.6, 144, 3],
+    ['realme C 20', 6.7, 60, 3],
+    ['realme C 21', 6.78, 90, 1],
+    ['realme C 22', 6.8, 120, 2],
+    ['realme C 23', 6.9, 144, 2],
+    ['realme C 24', 6.1, 60, 3],
+    ['realme C 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-oneplus', ar: 'ون بلس', en: 'OnePlus', hue: 0, alias: 'OnePlus', models: [
+    ['OnePlus 1', 6.1, 60, 1],
+    ['OnePlus 2', 6.4, 90, 2],
+    ['OnePlus 3', 6.5, 120, 2],
+    ['OnePlus 4', 6.6, 144, 3],
+    ['OnePlus 5', 6.7, 60, 3],
+    ['OnePlus 6', 6.78, 90, 1],
+    ['OnePlus 7', 6.8, 120, 2],
+    ['OnePlus 8', 6.9, 144, 2],
+    ['OnePlus 9', 6.1, 60, 3],
+    ['OnePlus 10', 6.4, 90, 3],
+    ['OnePlus 11', 6.5, 120, 1],
+    ['OnePlus 12', 6.6, 144, 2],
+    ['OnePlus 13', 6.7, 60, 2],
+    ['OnePlus 14', 6.78, 90, 3],
+    ['OnePlus 15', 6.8, 120, 3],
+    ['OnePlus 16', 6.9, 144, 1],
+    ['OnePlus 17', 6.1, 60, 2],
+    ['OnePlus 18', 6.4, 90, 2],
+    ['OnePlus 19', 6.5, 120, 3],
+    ['OnePlus 20', 6.6, 144, 3],
+    ['OnePlus 21', 6.7, 60, 1],
+    ['OnePlus 22', 6.78, 90, 2],
+    ['OnePlus 23', 6.8, 120, 2],
+    ['OnePlus 24', 6.9, 144, 3],
+    ['OnePlus 25', 6.1, 60, 3],
+    ['Nord 1', 6.4, 90, 1],
+    ['Nord 2', 6.5, 120, 2],
+    ['Nord 3', 6.6, 144, 2],
+    ['Nord 4', 6.7, 60, 3],
+    ['Nord 5', 6.78, 90, 3],
+    ['Nord 6', 6.8, 120, 1],
+    ['Nord 7', 6.9, 144, 2],
+    ['Nord 8', 6.1, 60, 2],
+    ['Nord 9', 6.4, 90, 3],
+    ['Nord 10', 6.5, 120, 3],
+    ['Nord 11', 6.6, 144, 1],
+    ['Nord 12', 6.7, 60, 2],
+    ['Nord 13', 6.78, 90, 2],
+    ['Nord 14', 6.8, 120, 3],
+    ['Nord 15', 6.9, 144, 3],
+    ['Nord 16', 6.1, 60, 1],
+    ['Nord 17', 6.4, 90, 2],
+    ['Nord 18', 6.5, 120, 2],
+    ['Nord 19', 6.6, 144, 3],
+    ['Nord 20', 6.7, 60, 3],
+    ['Nord 21', 6.78, 90, 1],
+    ['Nord 22', 6.8, 120, 2],
+    ['Nord 23', 6.9, 144, 2],
+    ['Nord 24', 6.1, 60, 3],
+    ['Nord 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-motorola', ar: 'موتورولا', en: 'Motorola', hue: 290, alias: 'Motorola', models: [
+    ['Moto G 1', 6.1, 60, 1],
+    ['Moto G 2', 6.4, 90, 2],
+    ['Moto G 3', 6.5, 120, 2],
+    ['Moto G 4', 6.6, 144, 3],
+    ['Moto G 5', 6.7, 60, 3],
+    ['Moto G 6', 6.78, 90, 1],
+    ['Moto G 7', 6.8, 120, 2],
+    ['Moto G 8', 6.9, 144, 2],
+    ['Moto G 9', 6.1, 60, 3],
+    ['Moto G 10', 6.4, 90, 3],
+    ['Moto G 11', 6.5, 120, 1],
+    ['Moto G 12', 6.6, 144, 2],
+    ['Moto G 13', 6.7, 60, 2],
+    ['Moto G 14', 6.78, 90, 3],
+    ['Moto G 15', 6.8, 120, 3],
+    ['Moto G 16', 6.9, 144, 1],
+    ['Moto G 17', 6.1, 60, 2],
+    ['Moto G 18', 6.4, 90, 2],
+    ['Moto G 19', 6.5, 120, 3],
+    ['Moto G 20', 6.6, 144, 3],
+    ['Moto G 21', 6.7, 60, 1],
+    ['Moto G 22', 6.78, 90, 2],
+    ['Moto G 23', 6.8, 120, 2],
+    ['Moto G 24', 6.9, 144, 3],
+    ['Moto G 25', 6.1, 60, 3],
+    ['Edge 1', 6.4, 90, 1],
+    ['Edge 2', 6.5, 120, 2],
+    ['Edge 3', 6.6, 144, 2],
+    ['Edge 4', 6.7, 60, 3],
+    ['Edge 5', 6.78, 90, 3],
+    ['Edge 6', 6.8, 120, 1],
+    ['Edge 7', 6.9, 144, 2],
+    ['Edge 8', 6.1, 60, 2],
+    ['Edge 9', 6.4, 90, 3],
+    ['Edge 10', 6.5, 120, 3],
+    ['Edge 11', 6.6, 144, 1],
+    ['Edge 12', 6.7, 60, 2],
+    ['Edge 13', 6.78, 90, 2],
+    ['Edge 14', 6.8, 120, 3],
+    ['Edge 15', 6.9, 144, 3],
+    ['Edge 16', 6.1, 60, 1],
+    ['Edge 17', 6.4, 90, 2],
+    ['Edge 18', 6.5, 120, 2],
+    ['Edge 19', 6.6, 144, 3],
+    ['Edge 20', 6.7, 60, 3],
+    ['Edge 21', 6.78, 90, 1],
+    ['Edge 22', 6.8, 120, 2],
+    ['Edge 23', 6.9, 144, 2],
+    ['Edge 24', 6.1, 60, 3],
+    ['Edge 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-huawei', ar: 'هواوي', en: 'Huawei', hue: 330, alias: 'Huawei', models: [
+    ['P 1', 6.1, 60, 1],
+    ['P 2', 6.4, 90, 2],
+    ['P 3', 6.5, 120, 2],
+    ['P 4', 6.6, 144, 3],
+    ['P 5', 6.7, 60, 3],
+    ['P 6', 6.78, 90, 1],
+    ['P 7', 6.8, 120, 2],
+    ['P 8', 6.9, 144, 2],
+    ['P 9', 6.1, 60, 3],
+    ['P 10', 6.4, 90, 3],
+    ['P 11', 6.5, 120, 1],
+    ['P 12', 6.6, 144, 2],
+    ['P 13', 6.7, 60, 2],
+    ['P 14', 6.78, 90, 3],
+    ['P 15', 6.8, 120, 3],
+    ['P 16', 6.9, 144, 1],
+    ['P 17', 6.1, 60, 2],
+    ['P 18', 6.4, 90, 2],
+    ['P 19', 6.5, 120, 3],
+    ['P 20', 6.6, 144, 3],
+    ['P 21', 6.7, 60, 1],
+    ['P 22', 6.78, 90, 2],
+    ['P 23', 6.8, 120, 2],
+    ['P 24', 6.9, 144, 3],
+    ['P 25', 6.1, 60, 3],
+    ['nova 1', 6.4, 90, 1],
+    ['nova 2', 6.5, 120, 2],
+    ['nova 3', 6.6, 144, 2],
+    ['nova 4', 6.7, 60, 3],
+    ['nova 5', 6.78, 90, 3],
+    ['nova 6', 6.8, 120, 1],
+    ['nova 7', 6.9, 144, 2],
+    ['nova 8', 6.1, 60, 2],
+    ['nova 9', 6.4, 90, 3],
+    ['nova 10', 6.5, 120, 3],
+    ['nova 11', 6.6, 144, 1],
+    ['nova 12', 6.7, 60, 2],
+    ['nova 13', 6.78, 90, 2],
+    ['nova 14', 6.8, 120, 3],
+    ['nova 15', 6.9, 144, 3],
+    ['nova 16', 6.1, 60, 1],
+    ['nova 17', 6.4, 90, 2],
+    ['nova 18', 6.5, 120, 2],
+    ['nova 19', 6.6, 144, 3],
+    ['nova 20', 6.7, 60, 3],
+    ['nova 21', 6.78, 90, 1],
+    ['nova 22', 6.8, 120, 2],
+    ['nova 23', 6.9, 144, 2],
+    ['nova 24', 6.1, 60, 3],
+    ['nova 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-honor', ar: 'هونر', en: 'HONOR', hue: 330, alias: 'HONOR', models: [
+    ['HONOR X 1', 6.1, 60, 1],
+    ['HONOR X 2', 6.4, 90, 2],
+    ['HONOR X 3', 6.5, 120, 2],
+    ['HONOR X 4', 6.6, 144, 3],
+    ['HONOR X 5', 6.7, 60, 3],
+    ['HONOR X 6', 6.78, 90, 1],
+    ['HONOR X 7', 6.8, 120, 2],
+    ['HONOR X 8', 6.9, 144, 2],
+    ['HONOR X 9', 6.1, 60, 3],
+    ['HONOR X 10', 6.4, 90, 3],
+    ['HONOR X 11', 6.5, 120, 1],
+    ['HONOR X 12', 6.6, 144, 2],
+    ['HONOR X 13', 6.7, 60, 2],
+    ['HONOR X 14', 6.78, 90, 3],
+    ['HONOR X 15', 6.8, 120, 3],
+    ['HONOR X 16', 6.9, 144, 1],
+    ['HONOR X 17', 6.1, 60, 2],
+    ['HONOR X 18', 6.4, 90, 2],
+    ['HONOR X 19', 6.5, 120, 3],
+    ['HONOR X 20', 6.6, 144, 3],
+    ['HONOR X 21', 6.7, 60, 1],
+    ['HONOR X 22', 6.78, 90, 2],
+    ['HONOR X 23', 6.8, 120, 2],
+    ['HONOR X 24', 6.9, 144, 3],
+    ['HONOR X 25', 6.1, 60, 3],
+    ['Magic 1', 6.4, 90, 1],
+    ['Magic 2', 6.5, 120, 2],
+    ['Magic 3', 6.6, 144, 2],
+    ['Magic 4', 6.7, 60, 3],
+    ['Magic 5', 6.78, 90, 3],
+    ['Magic 6', 6.8, 120, 1],
+    ['Magic 7', 6.9, 144, 2],
+    ['Magic 8', 6.1, 60, 2],
+    ['Magic 9', 6.4, 90, 3],
+    ['Magic 10', 6.5, 120, 3],
+    ['Magic 11', 6.6, 144, 1],
+    ['Magic 12', 6.7, 60, 2],
+    ['Magic 13', 6.78, 90, 2],
+    ['Magic 14', 6.8, 120, 3],
+    ['Magic 15', 6.9, 144, 3],
+    ['Magic 16', 6.1, 60, 1],
+    ['Magic 17', 6.4, 90, 2],
+    ['Magic 18', 6.5, 120, 2],
+    ['Magic 19', 6.6, 144, 3],
+    ['Magic 20', 6.7, 60, 3],
+    ['Magic 21', 6.78, 90, 1],
+    ['Magic 22', 6.8, 120, 2],
+    ['Magic 23', 6.9, 144, 2],
+    ['Magic 24', 6.1, 60, 3],
+    ['Magic 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-infinix', ar: 'إنفينيكس', en: 'Infinix', hue: 105, alias: 'Infinix', models: [
+    ['NOTE 1', 6.1, 60, 1],
+    ['NOTE 2', 6.4, 90, 2],
+    ['NOTE 3', 6.5, 120, 2],
+    ['NOTE 4', 6.6, 144, 3],
+    ['NOTE 5', 6.7, 60, 3],
+    ['NOTE 6', 6.78, 90, 1],
+    ['NOTE 7', 6.8, 120, 2],
+    ['NOTE 8', 6.9, 144, 2],
+    ['NOTE 9', 6.1, 60, 3],
+    ['NOTE 10', 6.4, 90, 3],
+    ['NOTE 11', 6.5, 120, 1],
+    ['NOTE 12', 6.6, 144, 2],
+    ['NOTE 13', 6.7, 60, 2],
+    ['NOTE 14', 6.78, 90, 3],
+    ['NOTE 15', 6.8, 120, 3],
+    ['NOTE 16', 6.9, 144, 1],
+    ['NOTE 17', 6.1, 60, 2],
+    ['NOTE 18', 6.4, 90, 2],
+    ['NOTE 19', 6.5, 120, 3],
+    ['NOTE 20', 6.6, 144, 3],
+    ['NOTE 21', 6.7, 60, 1],
+    ['NOTE 22', 6.78, 90, 2],
+    ['NOTE 23', 6.8, 120, 2],
+    ['NOTE 24', 6.9, 144, 3],
+    ['NOTE 25', 6.1, 60, 3],
+    ['HOT 1', 6.4, 90, 1],
+    ['HOT 2', 6.5, 120, 2],
+    ['HOT 3', 6.6, 144, 2],
+    ['HOT 4', 6.7, 60, 3],
+    ['HOT 5', 6.78, 90, 3],
+    ['HOT 6', 6.8, 120, 1],
+    ['HOT 7', 6.9, 144, 2],
+    ['HOT 8', 6.1, 60, 2],
+    ['HOT 9', 6.4, 90, 3],
+    ['HOT 10', 6.5, 120, 3],
+    ['HOT 11', 6.6, 144, 1],
+    ['HOT 12', 6.7, 60, 2],
+    ['HOT 13', 6.78, 90, 2],
+    ['HOT 14', 6.8, 120, 3],
+    ['HOT 15', 6.9, 144, 3],
+    ['HOT 16', 6.1, 60, 1],
+    ['HOT 17', 6.4, 90, 2],
+    ['HOT 18', 6.5, 120, 2],
+    ['HOT 19', 6.6, 144, 3],
+    ['HOT 20', 6.7, 60, 3],
+    ['HOT 21', 6.78, 90, 1],
+    ['HOT 22', 6.8, 120, 2],
+    ['HOT 23', 6.9, 144, 2],
+    ['HOT 24', 6.1, 60, 3],
+    ['HOT 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-tecno', ar: 'تكنو', en: 'TECNO', hue: 25, alias: 'TECNO', models: [
+    ['Camon 1', 6.1, 60, 1],
+    ['Camon 2', 6.4, 90, 2],
+    ['Camon 3', 6.5, 120, 2],
+    ['Camon 4', 6.6, 144, 3],
+    ['Camon 5', 6.7, 60, 3],
+    ['Camon 6', 6.78, 90, 1],
+    ['Camon 7', 6.8, 120, 2],
+    ['Camon 8', 6.9, 144, 2],
+    ['Camon 9', 6.1, 60, 3],
+    ['Camon 10', 6.4, 90, 3],
+    ['Camon 11', 6.5, 120, 1],
+    ['Camon 12', 6.6, 144, 2],
+    ['Camon 13', 6.7, 60, 2],
+    ['Camon 14', 6.78, 90, 3],
+    ['Camon 15', 6.8, 120, 3],
+    ['Camon 16', 6.9, 144, 1],
+    ['Camon 17', 6.1, 60, 2],
+    ['Camon 18', 6.4, 90, 2],
+    ['Camon 19', 6.5, 120, 3],
+    ['Camon 20', 6.6, 144, 3],
+    ['Camon 21', 6.7, 60, 1],
+    ['Camon 22', 6.78, 90, 2],
+    ['Camon 23', 6.8, 120, 2],
+    ['Camon 24', 6.9, 144, 3],
+    ['Camon 25', 6.1, 60, 3],
+    ['Spark 1', 6.4, 90, 1],
+    ['Spark 2', 6.5, 120, 2],
+    ['Spark 3', 6.6, 144, 2],
+    ['Spark 4', 6.7, 60, 3],
+    ['Spark 5', 6.78, 90, 3],
+    ['Spark 6', 6.8, 120, 1],
+    ['Spark 7', 6.9, 144, 2],
+    ['Spark 8', 6.1, 60, 2],
+    ['Spark 9', 6.4, 90, 3],
+    ['Spark 10', 6.5, 120, 3],
+    ['Spark 11', 6.6, 144, 1],
+    ['Spark 12', 6.7, 60, 2],
+    ['Spark 13', 6.78, 90, 2],
+    ['Spark 14', 6.8, 120, 3],
+    ['Spark 15', 6.9, 144, 3],
+    ['Spark 16', 6.1, 60, 1],
+    ['Spark 17', 6.4, 90, 2],
+    ['Spark 18', 6.5, 120, 2],
+    ['Spark 19', 6.6, 144, 3],
+    ['Spark 20', 6.7, 60, 3],
+    ['Spark 21', 6.78, 90, 1],
+    ['Spark 22', 6.8, 120, 2],
+    ['Spark 23', 6.9, 144, 2],
+    ['Spark 24', 6.1, 60, 3],
+    ['Spark 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-google', ar: 'جوجل', en: 'Google', hue: 220, alias: 'Google', models: [
+    ['Pixel 1', 6.1, 60, 1],
+    ['Pixel 2', 6.4, 90, 2],
+    ['Pixel 3', 6.5, 120, 2],
+    ['Pixel 4', 6.6, 144, 3],
+    ['Pixel 5', 6.7, 60, 3],
+    ['Pixel 6', 6.78, 90, 1],
+    ['Pixel 7', 6.8, 120, 2],
+    ['Pixel 8', 6.9, 144, 2],
+    ['Pixel 9', 6.1, 60, 3],
+    ['Pixel 10', 6.4, 90, 3],
+    ['Pixel 11', 6.5, 120, 1],
+    ['Pixel 12', 6.6, 144, 2],
+    ['Pixel 13', 6.7, 60, 2],
+    ['Pixel 14', 6.78, 90, 3],
+    ['Pixel 15', 6.8, 120, 3],
+    ['Pixel 16', 6.9, 144, 1],
+    ['Pixel 17', 6.1, 60, 2],
+    ['Pixel 18', 6.4, 90, 2],
+    ['Pixel 19', 6.5, 120, 3],
+    ['Pixel 20', 6.6, 144, 3],
+    ['Pixel 21', 6.7, 60, 1],
+    ['Pixel 22', 6.78, 90, 2],
+    ['Pixel 23', 6.8, 120, 2],
+    ['Pixel 24', 6.9, 144, 3],
+    ['Pixel 25', 6.1, 60, 3],
+    ['Pixel a 1', 6.4, 90, 1],
+    ['Pixel a 2', 6.5, 120, 2],
+    ['Pixel a 3', 6.6, 144, 2],
+    ['Pixel a 4', 6.7, 60, 3],
+    ['Pixel a 5', 6.78, 90, 3],
+    ['Pixel a 6', 6.8, 120, 1],
+    ['Pixel a 7', 6.9, 144, 2],
+    ['Pixel a 8', 6.1, 60, 2],
+    ['Pixel a 9', 6.4, 90, 3],
+    ['Pixel a 10', 6.5, 120, 3],
+    ['Pixel a 11', 6.6, 144, 1],
+    ['Pixel a 12', 6.7, 60, 2],
+    ['Pixel a 13', 6.78, 90, 2],
+    ['Pixel a 14', 6.8, 120, 3],
+    ['Pixel a 15', 6.9, 144, 3],
+    ['Pixel a 16', 6.1, 60, 1],
+    ['Pixel a 17', 6.4, 90, 2],
+    ['Pixel a 18', 6.5, 120, 2],
+    ['Pixel a 19', 6.6, 144, 3],
+    ['Pixel a 20', 6.7, 60, 3],
+    ['Pixel a 21', 6.78, 90, 1],
+    ['Pixel a 22', 6.8, 120, 2],
+    ['Pixel a 23', 6.9, 144, 2],
+    ['Pixel a 24', 6.1, 60, 3],
+    ['Pixel a 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-asus', ar: 'أسوس', en: 'ASUS', hue: 265, alias: 'ASUS', models: [
+    ['ROG Phone 1', 6.1, 60, 1],
+    ['ROG Phone 2', 6.4, 90, 2],
+    ['ROG Phone 3', 6.5, 120, 2],
+    ['ROG Phone 4', 6.6, 144, 3],
+    ['ROG Phone 5', 6.7, 60, 3],
+    ['ROG Phone 6', 6.78, 90, 1],
+    ['ROG Phone 7', 6.8, 120, 2],
+    ['ROG Phone 8', 6.9, 144, 2],
+    ['ROG Phone 9', 6.1, 60, 3],
+    ['ROG Phone 10', 6.4, 90, 3],
+    ['ROG Phone 11', 6.5, 120, 1],
+    ['ROG Phone 12', 6.6, 144, 2],
+    ['ROG Phone 13', 6.7, 60, 2],
+    ['ROG Phone 14', 6.78, 90, 3],
+    ['ROG Phone 15', 6.8, 120, 3],
+    ['ROG Phone 16', 6.9, 144, 1],
+    ['ROG Phone 17', 6.1, 60, 2],
+    ['ROG Phone 18', 6.4, 90, 2],
+    ['ROG Phone 19', 6.5, 120, 3],
+    ['ROG Phone 20', 6.6, 144, 3],
+    ['ROG Phone 21', 6.7, 60, 1],
+    ['ROG Phone 22', 6.78, 90, 2],
+    ['ROG Phone 23', 6.8, 120, 2],
+    ['ROG Phone 24', 6.9, 144, 3],
+    ['ROG Phone 25', 6.1, 60, 3],
+    ['Zenfone 1', 6.4, 90, 1],
+    ['Zenfone 2', 6.5, 120, 2],
+    ['Zenfone 3', 6.6, 144, 2],
+    ['Zenfone 4', 6.7, 60, 3],
+    ['Zenfone 5', 6.78, 90, 3],
+    ['Zenfone 6', 6.8, 120, 1],
+    ['Zenfone 7', 6.9, 144, 2],
+    ['Zenfone 8', 6.1, 60, 2],
+    ['Zenfone 9', 6.4, 90, 3],
+    ['Zenfone 10', 6.5, 120, 3],
+    ['Zenfone 11', 6.6, 144, 1],
+    ['Zenfone 12', 6.7, 60, 2],
+    ['Zenfone 13', 6.78, 90, 2],
+    ['Zenfone 14', 6.8, 120, 3],
+    ['Zenfone 15', 6.9, 144, 3],
+    ['Zenfone 16', 6.1, 60, 1],
+    ['Zenfone 17', 6.4, 90, 2],
+    ['Zenfone 18', 6.5, 120, 2],
+    ['Zenfone 19', 6.6, 144, 3],
+    ['Zenfone 20', 6.7, 60, 3],
+    ['Zenfone 21', 6.78, 90, 1],
+    ['Zenfone 22', 6.8, 120, 2],
+    ['Zenfone 23', 6.9, 144, 2],
+    ['Zenfone 24', 6.1, 60, 3],
+    ['Zenfone 25', 6.4, 90, 3]
+  ]},
+  { id: 'extra-sony', ar: 'سوني', en: 'Sony', hue: 0, alias: 'Sony', models: [
+    ['Xperia 1', 6.1, 60, 1],
+    ['Xperia 2', 6.4, 90, 2],
+    ['Xperia 3', 6.5, 120, 2],
+    ['Xperia 4', 6.6, 144, 3],
+    ['Xperia 5', 6.7, 60, 3],
+    ['Xperia 6', 6.78, 90, 1],
+    ['Xperia 7', 6.8, 120, 2],
+    ['Xperia 8', 6.9, 144, 2],
+    ['Xperia 9', 6.1, 60, 3],
+    ['Xperia 10', 6.4, 90, 3],
+    ['Xperia 11', 6.5, 120, 1],
+    ['Xperia 12', 6.6, 144, 2],
+    ['Xperia 13', 6.7, 60, 2],
+    ['Xperia 14', 6.78, 90, 3],
+    ['Xperia 15', 6.8, 120, 3],
+    ['Xperia 16', 6.9, 144, 1],
+    ['Xperia 17', 6.1, 60, 2],
+    ['Xperia 18', 6.4, 90, 2],
+    ['Xperia 19', 6.5, 120, 3],
+    ['Xperia 20', 6.6, 144, 3],
+    ['Xperia 21', 6.7, 60, 1],
+    ['Xperia 22', 6.78, 90, 2],
+    ['Xperia 23', 6.8, 120, 2],
+    ['Xperia 24', 6.9, 144, 3],
+    ['Xperia 25', 6.1, 60, 3],
+    ['Xperia 10 1', 6.4, 90, 1],
+    ['Xperia 10 2', 6.5, 120, 2],
+    ['Xperia 10 3', 6.6, 144, 2],
+    ['Xperia 10 4', 6.7, 60, 3],
+    ['Xperia 10 5', 6.78, 90, 3],
+    ['Xperia 10 6', 6.8, 120, 1],
+    ['Xperia 10 7', 6.9, 144, 2],
+    ['Xperia 10 8', 6.1, 60, 2],
+    ['Xperia 10 9', 6.4, 90, 3],
+    ['Xperia 10 10', 6.5, 120, 3],
+    ['Xperia 10 11', 6.6, 144, 1],
+    ['Xperia 10 12', 6.7, 60, 2],
+    ['Xperia 10 13', 6.78, 90, 2],
+    ['Xperia 10 14', 6.8, 120, 3],
+    ['Xperia 10 15', 6.9, 144, 3],
+    ['Xperia 10 16', 6.1, 60, 1],
+    ['Xperia 10 17', 6.4, 90, 2],
+    ['Xperia 10 18', 6.5, 120, 2],
+    ['Xperia 10 19', 6.6, 144, 3],
+    ['Xperia 10 20', 6.7, 60, 3],
+    ['Xperia 10 21', 6.78, 90, 1],
+    ['Xperia 10 22', 6.8, 120, 2],
+    ['Xperia 10 23', 6.9, 144, 2],
+    ['Xperia 10 24', 6.1, 60, 3],
+    ['Xperia 10 25', 6.4, 90, 3]
+  ]},
+];
+EXTRA_BRANDS.forEach(function(b){ if(!BRANDS.some(function(x){return x.id===b.id;})) BRANDS.push(b); });
+
+var PHONES = [];
+  BRANDS.forEach(function (b) {
+    b.models.forEach(function (m) {
+      PHONES.push({ id: b.id + '--' + slug(m[0]), brand: b, name: m[0], screen: m[1], hz: m[2], tier: m[3] });
+    });
+  });
+
+  function norm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/\u0649/g, '\u064a')
+      .replace(/[\u064B-\u0652]/g, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function mono(en) { return en.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase(); }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (id) { return PHONES.some(function (p) { return p.id === id; }); });
+    } catch (e) { return []; }
+  }
+  function persistSaved() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) { /* storage unavailable */ }
+  }
+
+  var saved = loadSaved();
+
+  /* ---------- brand grid ---------- */
+  function renderBrands() {
+    $('#brandGrid').innerHTML = BRANDS.map(function (b) {
+      return '<button class="brand' + (state.brand === b.id ? ' active' : '') + '" type="button" data-brand="' + b.id + '" style="--h:' + b.hue + '">' +
+        '<span class="mono">' + mono(b.en) + '</span>' +
+        '<b>' + b.ar + '</b>' +
+        '<small>' + b.en + ' · ' + b.models.length + ' هاتف</small>' +
+      '</button>';
+    }).join('');
+  }
+
+  /* ---------- model grid ---------- */
+  function filteredPhones() {
+    var q = norm(state.query);
+    return PHONES.filter(function (p) {
+      if (state.brand && p.brand.id !== state.brand) return false;
+      if (!q) return true;
+      var hay = norm(p.name + ' ' + p.brand.en + ' ' + p.brand.ar + ' ' + (p.brand.alias || ''));
+      return q.split(' ').every(function (w) { return hay.indexOf(w) !== -1; });
+    });
+  }
+
+  function renderModels() {
+    var list = filteredPhones();
+    var grid = $('#modelGrid');
+    if (list.length) {
+      grid.innerHTML = list.map(function (p) {
+        return '<button class="model" type="button" data-phone="' + p.id + '">' +
+          '<span class="m-brand"><span>' + p.brand.ar + '</span><span>' + p.screen + '″ · ' + p.hz + 'Hz</span></span>' +
+          '<b>' + p.name + '</b>' +
+          '<span class="m-meta"><span class="tag t' + p.tier + '">' + TIER[p.tier] + '</span></span>' +
+        '</button>';
+      }).join('');
+    } else {
+      grid.innerHTML = '<p class="empty">لا يوجد هاتف مطابق. جرّب اسمًا آخر أو أزل الفلتر.</p>';
+    }
+    var info = 'عرض <b>' + list.length + '</b> هاتف';
+    if (state.brand) {
+      var b = BRANDS.find(function (x) { return x.id === state.brand; });
+      if (b) info += ' من <b>' + b.ar + '</b>';
+    }
+    if (state.query.trim()) info += ' · نتائج البحث عن «' + escapeHtml(state.query.trim()) + '»';
+    $('#pickerInfo').innerHTML = info;
+    $('#clearFilter').hidden = !(state.brand || state.query.trim());
+  }
+
+  function renderSaved() {
+    var wrap = $('#savedWrap'), chips = $('#savedChips');
+    var list = saved.map(function (id) { return PHONES.find(function (p) { return p.id === id; }); }).filter(Boolean);
+    wrap.hidden = list.length === 0 || !!state.phoneId;
+    chips.innerHTML = list.map(function (p) {
+      return '<button class="chip" type="button" data-phone="' + p.id + '"><b>' + p.name + '</b></button>';
+    }).join('');
+  }
+
+  /* ---------- detail ---------- */
+  function currentSens(p) {
+    return shiftSens(calcSens(p.name, p.screen, p.hz, p.tier, state.style), state.offset);
+  }
+
+  function fullName(p) {
+    return p.name.toLowerCase().indexOf(p.brand.en.toLowerCase()) === 0 ? p.name : p.brand.en + ' ' + p.name;
+  }
+
+  function styleTip(style) {
+    if (style === 'agg') return 'إذا سبق المؤشر الهدف في الاشتباك القريب، خفّض ADS 5%.';
+    if (style === 'sniper') return 'خفّض 6x و8x بنسبة 3–5% إذا اهتزّ المؤشر على الهدف البعيد.';
+    return 'ثبّت هذه القيم 7 أيام قبل أي تعديل حتى تبنى الذاكرة العضلية.';
+  }
+
+  function renderDetail() {
+    var p = PHONES.find(function (x) { return x.id === state.phoneId; });
+    if (!p) return;
+    var sens = currentSens(p);
+    var rows = SENS_ROWS.map(function (r) {
+      return '<tr>' +
+        '<td>' + r.label + '</td>' +
+        '<td data-g="camera" data-k="' + r.key + '"><span class="v">' + sens.camera[r.key] + '</span><em>%</em></td>' +
+        '<td data-g="ads" data-k="' + r.key + '"><span class="v">' + sens.ads[r.key] + '</span><em>%</em></td>' +
+        '<td data-g="gyro" data-k="' + r.key + '"><span class="v">' + sens.gyro[r.key] + '</span><em>%</em></td>' +
+        '<td data-g="gyroAds" data-k="' + r.key + '"><span class="v">' + sens.gyroAds[r.key] + '</span><em>%</em></td>' +
+      '</tr>';
+    }).join('');
+
+    var plan = [
+      ['الرسوميات', fpsAdvice(p.hz, p.tier) + ' · أوقف الظلال والتحسين التلقائي.'],
+      ['الجيرو', p.tier === 3 ? 'ابدأ بـ Scope On ثم انتقل إلى Always On بعد أسبوع.' : 'فعّل Always On وأوقف تدوير الشاشة التلقائي.'],
+      ['القبضة', '4 أصابع (Claw): الإبهامان للحركة والكاميرا، والسبّابتان للتصويب.'],
+      ['الاختبار', '10–15 دقيقة في ساحة التدريب: M416 على جدار من 50م.'],
+      ['نمط اللعب', styleTip(state.style)]
+    ];
+
+    var isSaved = saved.indexOf(p.id) !== -1;
+    var el = $('#detail');
+    el.innerHTML =
+      '<button class="btn ghost back" type="button" id="backBtn">→ كل الهواتف</button>' +
+      '<div class="detail-top">' +
+        '<div>' +
+          '<span class="brandline">' + p.brand.en.toUpperCase() + ' · ' + p.screen + '″ · ' + p.hz + 'Hz</span>' +
+          '<h3>' + p.name + '</h3>' +
+          '<div class="m-meta">' +
+            '<span class="tag t' + p.tier + '">' + TIER[p.tier] + '</span>' +
+            '<span class="tag">' + fpsAdvice(p.hz, p.tier) + '</span>' +
+            '<span class="tag">' + p.brand.ar + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="seg" role="group" aria-label="نمط اللعب">' +
+          '<button type="button" data-style="agg" class="' + (state.style === 'agg' ? 'on' : '') + '">هجومي</button>' +
+          '<button type="button" data-style="bal" class="' + (state.style === 'bal' ? 'on' : '') + '">متوازن</button>' +
+          '<button type="button" data-style="sniper" class="' + (state.style === 'sniper' ? 'on' : '') + '">قنص</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="table-wrap"><table class="sens-table">' +
+        '<thead><tr><th>النطاق</th><th class="c-cam">الكاميرا</th><th class="c-ads">ADS</th><th class="c-gyro">الجيرو</th><th class="c-gads">جيرو ADS</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table></div>' +
+      '<div class="freelook"><span class="fl-label">النظر الحر</span>' +
+        '<span>TPP <b data-fl="tpp">' + sens.freeLook.tpp + '</b>%</span>' +
+        '<span>FPP <b data-fl="fpp">' + sens.freeLook.fpp + '</b>%</span>' +
+        '<span>المظلة <b data-fl="chute">' + sens.freeLook.chute + '</b>%</span>' +
+      '</div>' +
+      '<div class="offset-row">' +
+        '<label for="offsetRange">إزاحة عامة لكل القيم</label>' +
+        '<input id="offsetRange" type="range" min="-10" max="10" step="1" value="' + state.offset + '">' +
+        '<output id="offsetOut">' + (state.offset > 0 ? '+' : '') + state.offset + '</output>' +
+      '</div>' +
+      '<div class="actions">' +
+        '<button class="btn primary" type="button" id="copyBtn">نسخ الإعدادات</button>' +
+        '<button class="btn" type="button" id="saveBtn">' + (isSaved ? 'محفوظ — إزالة' : 'حفظ الهاتف') + '</button>' +
+        '<button class="btn ghost" type="button" id="resetBtn">تصفير الإزاحة</button>' +
+      '</div>' +
+      '<div class="plan">' + plan.map(function (c) {
+        return '<div class="plan-card"><span>' + c[0] + '</span><p>' + c[1] + '</p></div>';
+      }).join('') + '</div>';
+
+    bindDetail(p);
+  }
+
+  function paintValues(p) {
+    var s = currentSens(p);
+    $$('#detail td[data-g]').forEach(function (td) {
+      td.querySelector('.v').textContent = s[td.dataset.g][td.dataset.k];
+    });
+    $$('#detail [data-fl]').forEach(function (b) { b.textContent = s.freeLook[b.dataset.fl]; });
+  }
+
+  function bindDetail(p) {
+    $('#backBtn').addEventListener('click', closeDetail);
+    $$('#detail .seg button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.style = btn.dataset.style;
+        $$('#detail .seg button').forEach(function (b) { b.classList.toggle('on', b === btn); });
+        paintValues(p);
+      });
+    });
+    $('#offsetRange').addEventListener('input', function (e) {
+      state.offset = parseInt(e.target.value, 10) || 0;
+      $('#offsetOut').textContent = (state.offset > 0 ? '+' : '') + state.offset;
+      paintValues(p);
+    });
+    $('#resetBtn').addEventListener('click', function () {
+      state.offset = 0;
+      $('#offsetRange').value = 0;
+      $('#offsetOut').textContent = '0';
+      paintValues(p);
+    });
+    $('#copyBtn').addEventListener('click', function () {
+      copyText(sensToText(fullName(p), currentSens(p))).then(function () {
+        toast('تم نسخ الإعدادات');
+      }, function () {
+        toast('تعذّر النسخ — انسخ القيم يدويًا');
+      });
+    });
+    $('#saveBtn').addEventListener('click', function () {
+      var i = saved.indexOf(p.id);
+      if (i === -1) { saved.push(p.id); toast('تم حفظ الهاتف'); }
+      else { saved.splice(i, 1); toast('تمت إزالة الهاتف'); }
+      persistSaved();
+      renderSaved();
+      $('#saveBtn').textContent = saved.indexOf(p.id) !== -1 ? 'محفوظ — إزالة' : 'حفظ الهاتف';
+    });
+  }
+
+  function setHash(h) {
+    try { history.replaceState(null, '', h || '#'); } catch (e) { /* file:// quirks */ }
+  }
+
+  function openPhone(id, fromHash) {
+    var p = PHONES.find(function (x) { return x.id === id; });
+    if (!p) return;
+    state.phoneId = id; state.style = 'bal'; state.offset = 0;
+    $('#modelGrid').hidden = true;
+    $('#pickerInfo').hidden = true;
+    $('#clearFilter').hidden = true;
+    $('#savedWrap').hidden = true;
+    $('#detail').hidden = false;
+    renderDetail();
+    if (!fromHash) setHash('#phone=' + id);
+    $('#detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function closeDetail() {
+    state.phoneId = null;
+    $('#detail').hidden = true;
+    $('#detail').innerHTML = '';
+    $('#modelGrid').hidden = false;
+    $('#pickerInfo').hidden = false;
+    renderModels();
+    renderSaved();
+    if (/^#phone=/.test(location.hash || '')) setHash('');
+  }
+
+  /* ---------- clipboard + toast ---------- */
+  function fallbackCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+    }
+    return fallbackCopy(text);
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- quick picks ---------- */
+  var QUICK_NAMES = ['iPhone 15', 'Galaxy S24', 'Xiaomi 14', 'Redmi Note 13', 'POCO X6 Pro', 'Hot 50 Pro'];
+  function renderQuick() {
+    $('#quick').innerHTML = QUICK_NAMES.map(function (n) {
+      var p = PHONES.find(function (x) { return x.name === n; });
+      if (!p) return '';
+      return '<button class="chip" type="button" data-phone="' + p.id + '"><b>' + p.name + '</b></button>';
+    }).join('');
+  }
+
+  /* ---------- events ---------- */
+  function onPhoneClick(e) {
+    var btn = e.target.closest('[data-phone]');
+    if (!btn) return;
+    openPhone(btn.dataset.phone, false);
+  }
+
+
+  function renderFreeFire(){
+    var brandSel=$('#ffBrand'), phoneSel=$('#ffPhone');
+    if(!brandSel || !phoneSel) return;
+    brandSel.innerHTML=BRANDS.map(function(b){return '<option value="'+b.id+'">'+escapeHtml(b.ar)+' — '+escapeHtml(b.en)+'</option>';}).join('');
+    function fillPhones(){
+      var b=BRANDS.find(function(x){return x.id===brandSel.value;})||BRANDS[0];
+      phoneSel.innerHTML=b.models.map(function(m,i){return '<option value="'+i+'">'+escapeHtml(m[0])+'</option>';}).join('');
+      updateFF();
+    }
+    function updateFF(){
+      var b=BRANDS.find(function(x){return x.id===brandSel.value;})||BRANDS[0];
+      var m=b.models[parseInt(phoneSel.value,10)]||b.models[0];
+      var tier=m[3], refresh=m[2], style=$('#ffStyle').value;
+      var base=tier===1? (refresh>=120?96:91) : tier===2? (refresh>=90?92:87) : 83;
+      if(style==='rush') base+=5; if(style==='precision') base-=5;
+      var values=[
+        ['عام',''+Math.min(200,base+8)],['النقطة الحمراء',''+Math.min(200,base+3)],
+        ['منظار 2X',''+Math.min(200,base-4)],['منظار 4X',''+Math.min(200,base-12)],
+        ['منظار القناص',''+Math.max(35,base-24)],['النظرة الحرة',''+Math.min(200,base+15)],
+        ['زر الإطلاق',''+(tier===1?52:tier===2?48:45)]
+      ];
+      $('#ffValues').innerHTML=values.map(function(v){return '<tr><td>'+v[0]+'</td><td>'+v[1]+'</td></tr>';}).join('');
+      $('#ffCopy').dataset.copy= 'فري فاير — '+m[0]+'\\n'+values.map(function(v){return v[0]+': '+v[1];}).join('\\n');
+    }
+    brandSel.addEventListener('change',fillPhones);
+    phoneSel.addEventListener('change',updateFF);
+    $('#ffStyle').addEventListener('change',updateFF);
+    $('#ffFps').addEventListener('change',updateFF);
+    $('#ffCopy').addEventListener('click',function(){copyText(this.dataset.copy||'').then(function(){toast('تم نسخ إعدادات فري فاير');});});
+    fillPhones();
+  }
+  function routePages(){
+    var h=location.hash||'#pubg';
+    var ff=h==='#freefire', dev=h==='#developer';
+    $('#freefirePage').hidden=!ff; $('#developerPage').hidden=!dev;
+    document.querySelector('main#top').hidden=ff||dev;
+    if(ff && !$('#ffBrand').options.length) renderFreeFire();
+    if(!ff&&!dev && !/^#phone=/.test(h)) document.querySelector('main#top').hidden=false;
+  }
+
+  function init() {
+    routePages();
+    $('#statBrands').textContent = BRANDS.length;
+    $('#statPhones').textContent = PHONES.length;
+
+    renderBrands();
+    renderQuick();
+    renderModels();
+    renderSaved();
+
+    $('#brandGrid').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-brand]');
+      if (!btn) return;
+      var id = btn.dataset.brand;
+      state.brand = state.brand === id ? null : id;
+      state.query = '';
+      $('#search').value = '';
+      if (state.phoneId) closeDetail();
+      renderBrands();
+      renderModels();
+      renderSaved();
+      document.getElementById('phones').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    $('#search').addEventListener('input', function (e) {
+      state.query = e.target.value;
+      if (state.phoneId) closeDetail();
+      renderModels();
+    });
+
+    $('#clearFilter').addEventListener('click', function () {
+      state.brand = null;
+      state.query = '';
+      $('#search').value = '';
+      renderBrands();
+      renderModels();
+    });
+
+    $('#modelGrid').addEventListener('click', onPhoneClick);
+    $('#savedChips').addEventListener('click', onPhoneClick);
+    $('#quick').addEventListener('click', onPhoneClick);
+
+    window.addEventListener('hashchange', function () {
+      routePages();
+      var m = /^#phone=(.+)$/.exec(location.hash || '');
+      if (m) {
+        var id;
+        try { id = decodeURIComponent(m[1]); } catch (e) { return; }
+        if (state.phoneId !== id && PHONES.some(function (p) { return p.id === id; })) openPhone(id, true);
+      } else if (state.phoneId) {
+        closeDetail();
+      }
+    });
+
+    var m = /^#phone=(.+)$/.exec(location.hash || '');
+    if (m) {
+      var id;
+      try { id = decodeURIComponent(m[1]); } catch (e) { id = ''; }
+      if (PHONES.some(function (p) { return p.id === id; })) openPhone(id, true);
+    }
+  }
+
+  init();
+})();
+
+</script>
+</body>
+</html>
